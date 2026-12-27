@@ -15,6 +15,7 @@
     "theme:list": "node tools/select-theme.js --list",
     "theme:set": "node tools/select-theme.js",
     "theme:check": "node tools/check-theme-tokens.js",
+    "setup:wizard": "node tools/setup-wizard.js",
     "doctor": "node tools/doctor.js",
     "verify:all": "npm run check:public && npm run doctor && npm run theme:check && npm run lint && npm test"
   }
