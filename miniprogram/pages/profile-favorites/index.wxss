@@ -93,13 +93,13 @@
   max-height: calc(100vh - 160rpx);
   padding: 34rpx 28rpx;
   border-radius: 32rpx;
-  background: #fff8f5;
+  background: var(--bg-card, #fff8f5);
   box-sizing: border-box;
   overflow-y: auto;
 }
 
 .sheet-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 34rpx;
   font-weight: 800;
   text-align: center;
@@ -111,7 +111,7 @@
 
 .detail-kind {
   margin-top: 10rpx;
-  color: #8d7d77;
+  color: var(--text-secondary, #8d7d77);
   font-size: 24rpx;
   text-align: center;
 }
@@ -125,13 +125,13 @@
 .detail-image {
   width: 100%;
   height: 520rpx;
-  background: #efe2dc;
+  background: var(--bg-card-soft, #efe2dc);
 }
 
 .detail-group {
   margin-top: 24rpx;
   border-radius: 26rpx;
-  background: #fffdfc;
+  background: var(--bg-card-soft, #fffdfc);
   overflow: hidden;
 }
 
@@ -149,13 +149,13 @@
 }
 
 .detail-label {
-  color: #7f6d68;
+  color: var(--text-secondary, #7f6d68);
   font-size: 24rpx;
 }
 
 .detail-value {
   flex: 1;
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 24rpx;
   line-height: 1.6;
   text-align: right;

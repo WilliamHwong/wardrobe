@@ -85,7 +85,7 @@
   width: 152rpx;
   height: 152rpx;
   border-radius: 28rpx;
-  background: #fff;
+  background: var(--bg-card-soft, #fff);
 }
 
 .category-scroll {
@@ -166,18 +166,18 @@
   gap: 8rpx;
   padding: 14rpx 22rpx;
   border-radius: 999rpx;
-  color: #7c706a;
+  color: var(--text-secondary, #7c706a);
   font-size: 20rpx;
   font-weight: 700;
 }
 
 .tag-muted {
-  background: #ece6e2;
+  background: var(--bg-card-soft, #ece6e2);
 }
 
 .tag-active {
-  background: #f3ddd1;
-  color: #7e5e47;
+  background: var(--bg-pill-active, #f3ddd1);
+  color: var(--text-primary, #7e5e47);
 }
 
 .tag-count {
@@ -222,8 +222,8 @@
   margin-bottom: 20rpx;
   padding: 18rpx;
   border-radius: 30rpx;
-  background: #fffdfc;
-  box-shadow: 0 16rpx 34rpx rgba(116, 87, 91, 0.06);
+  background: var(--bg-card, #fffdfc);
+  box-shadow: var(--shadow-card, 0 16rpx 34rpx rgba(116, 87, 91, 0.06));
   box-sizing: border-box;
 }
 
@@ -237,7 +237,7 @@
   position: absolute;
   inset: 0;
   border-radius: 24rpx;
-  background: #fff;
+  background: var(--bg-card-soft, #fff);
 }
 
 .wardrobe-image {
@@ -259,7 +259,7 @@
   gap: 8rpx;
   border-radius: 24rpx;
   background: linear-gradient(180deg, rgba(53, 42, 40, 0.14) 0%, rgba(53, 42, 40, 0.54) 100%);
-  color: #fff8f5;
+  color: var(--overlay-text, #fff8f5);
   text-align: center;
   z-index: 1;
 }
@@ -287,7 +287,7 @@
   padding: 28rpx;
   border-radius: 24rpx;
   background: linear-gradient(180deg, rgba(78, 38, 31, 0.18) 0%, rgba(78, 38, 31, 0.72) 100%);
-  color: #fff8f5;
+  color: var(--overlay-text, #fff8f5);
   text-align: center;
   box-sizing: border-box;
 }
@@ -327,7 +327,7 @@
   height: 154rpx;
   border: 8rpx solid rgba(255, 116, 58, 0.94);
   border-radius: 999rpx;
-  color: #ff743a;
+  color: var(--status-warn, #ff743a);
   background: rgba(255, 248, 240, 0.78);
   font-size: 34rpx;
   font-weight: 900;
@@ -343,16 +343,16 @@
   bottom: 16rpx;
   padding: 10rpx 16rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.82);
-  color: #74575b;
+  background: var(--bg-pill, rgba(255, 255, 255, 0.82));
+  color: var(--accent, #74575b);
   font-size: 18rpx;
   font-weight: 700;
   z-index: 2;
 }
 
 .wardrobe-favorite-active {
-  background: #74575b;
-  color: #fff8f5;
+  background: var(--accent, #74575b);
+  color: var(--accent-text, #fff8f5);
 }
 
 .wardrobe-refresh {
@@ -361,8 +361,8 @@
   bottom: 16rpx;
   padding: 10rpx 16rpx;
   border-radius: 999rpx;
-  background: rgba(255, 248, 245, 0.9);
-  color: #6d5355;
+  background: var(--bg-pill, rgba(255, 248, 245, 0.9));
+  color: var(--text-primary, #6d5355);
   font-size: 18rpx;
   font-weight: 700;
   z-index: 2;
@@ -391,14 +391,14 @@
 
 .wardrobe-kind {
   margin-top: 14rpx;
-  color: #a0938d;
+  color: var(--text-muted, #a0938d);
   font-size: 18rpx;
   font-weight: 600;
 }
 
 .wardrobe-title {
   margin-top: 8rpx;
-  color: #382d2a;
+  color: var(--text-primary, #382d2a);
   font-size: 26rpx;
   font-weight: 700;
   line-height: 1.5;
@@ -409,8 +409,8 @@
   margin-top: 12rpx;
   padding: 8rpx 16rpx;
   border-radius: 16rpx;
-  background: #ead5d7;
-  color: #74575b;
+  background: var(--bg-pill-active, #ead5d7);
+  color: var(--accent, #74575b);
   font-size: 18rpx;
   font-weight: 700;
 }
@@ -419,8 +419,8 @@
   width: calc(100% - 20rpx);
   padding: 40rpx 24rpx;
   border-radius: 28rpx;
-  background: #fffdfc;
-  color: #7a6d67;
+  background: var(--bg-card, #fffdfc);
+  color: var(--text-secondary, #7a6d67);
   text-align: center;
   font-size: 24rpx;
   font-weight: 600;
@@ -458,13 +458,13 @@
   max-height: calc(100vh - 160rpx);
   padding: 34rpx 28rpx;
   border-radius: 32rpx;
-  background: #fff8f5;
+  background: var(--bg-card, #fff8f5);
   box-sizing: border-box;
   overflow-y: auto;
 }
 
 .sheet-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 34rpx;
   font-weight: 800;
   text-align: center;
@@ -475,8 +475,8 @@
   height: 92rpx;
   padding: 0 24rpx;
   border-radius: 24rpx;
-  background: #ffffff;
-  color: #3d2f2d;
+  background: var(--bg-card-soft, #ffffff);
+  color: var(--text-primary, #3d2f2d);
   font-size: 28rpx;
   box-sizing: border-box;
 }
@@ -515,18 +515,18 @@
   margin-top: 20rpx;
   border-radius: 22rpx;
   overflow: hidden;
-  background: #fff;
+  background: var(--bg-card-soft, #fff);
 }
 
 .editor-image {
   width: 100%;
   height: 224rpx;
-  background: #fff;
+  background: var(--bg-card-soft, #fff);
 }
 
 .editor-image-tip {
   padding: 12rpx 18rpx;
-  color: #74575b;
+  color: var(--accent, #74575b);
   font-size: 18rpx;
   font-weight: 700;
 }
@@ -536,7 +536,7 @@
 }
 
 .editor-label {
-  color: #5d4a49;
+  color: var(--text-primary, #5d4a49);
   font-size: 20rpx;
   font-weight: 700;
 }
@@ -547,8 +547,8 @@
   height: 70rpx;
   padding: 0 18rpx;
   border-radius: 18rpx;
-  background: #ffffff;
-  color: #3d2f2d;
+  background: var(--bg-card-soft, #ffffff);
+  color: var(--text-primary, #3d2f2d);
   font-size: 22rpx;
   box-sizing: border-box;
 }
@@ -560,14 +560,14 @@
   min-height: 70rpx;
   padding: 0 18rpx;
   border-radius: 18rpx;
-  background: #ffffff;
-  color: #3d2f2d;
+  background: var(--bg-card-soft, #ffffff);
+  color: var(--text-primary, #3d2f2d);
   font-size: 22rpx;
   box-sizing: border-box;
 }
 
 .editor-static-placeholder {
-  color: #ab9d97;
+  color: var(--text-muted, #ab9d97);
 }
 
 .editor-field-grid {
@@ -586,14 +586,14 @@
   min-height: 70rpx;
   padding: 0 18rpx;
   border-radius: 18rpx;
-  background: #ffffff;
-  color: #3d2f2d;
+  background: var(--bg-card-soft, #ffffff);
+  color: var(--text-primary, #3d2f2d);
   font-size: 22rpx;
   box-sizing: border-box;
 }
 
 .editor-picker-placeholder {
-  color: #ab9d97;
+  color: var(--text-muted, #ab9d97);
 }
 
 .editor-category-row {
@@ -606,15 +606,15 @@
 .editor-category {
   padding: 12rpx 18rpx;
   border-radius: 16rpx;
-  background: #efe9e5;
-  color: #756964;
+  background: var(--bg-card-soft, #efe9e5);
+  color: var(--text-secondary, #756964);
   font-size: 18rpx;
   font-weight: 700;
 }
 
 .editor-category-active {
-  background: #ead5d7;
-  color: #5d4749;
+  background: var(--bg-pill-active, #ead5d7);
+  color: var(--text-primary, #5d4749);
 }
 
 .editor-switch-row {
@@ -626,7 +626,7 @@
 }
 
 .editor-switch-label {
-  color: #463836;
+  color: var(--text-primary, #463836);
   font-size: 22rpx;
   font-weight: 600;
 }
@@ -635,11 +635,11 @@
   margin-top: 14rpx;
   padding: 18rpx;
   border-radius: 22rpx;
-  background: #f4ece7;
+  background: var(--bg-card-soft, #f4ece7);
 }
 
 .transfer-editor-title {
-  color: #5d4a49;
+  color: var(--text-primary, #5d4a49);
   font-size: 22rpx;
   font-weight: 800;
 }
@@ -657,7 +657,7 @@
 }
 
 .sheet-action-delete {
-  background: #ece4de;
+  background: var(--bg-card-soft, #ece4de);
 }
 
 .wardrobe-toolbar {
@@ -673,21 +673,21 @@
   height: 72rpx;
   padding: 0 24rpx;
   border-radius: 999rpx;
-  background: #fffdfb;
-  border: 1rpx solid #ebe0d9;
+  background: var(--bg-card, #fffdfb);
+  border: 1rpx solid var(--border-color, #ebe0d9);
   box-sizing: border-box;
 }
 
 .wardrobe-search-input {
   flex: 1;
   font-size: 24rpx;
-  color: #463836;
+  color: var(--text-primary, #463836);
 }
 
 .wardrobe-search-clear {
   padding: 8rpx 0 8rpx 16rpx;
   font-size: 24rpx;
-  color: #9b8c84;
+  color: var(--text-muted, #9b8c84);
 }
 
 .wardrobe-sort-btn {
@@ -696,8 +696,8 @@
   line-height: 72rpx;
   padding: 0 24rpx;
   border-radius: 999rpx;
-  background: #f3e9e3;
-  color: #5d4a49;
+  background: var(--bg-card-soft, #f3e9e3);
+  color: var(--text-primary, #5d4a49);
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -717,26 +717,26 @@
 .diagnosis-kpi-card {
   padding: 20rpx;
   border-radius: 22rpx;
-  background: #f7f0ec;
+  background: var(--bg-card-soft, #f7f0ec);
   text-align: center;
 }
 
 .diagnosis-kpi-value {
-  color: #463836;
+  color: var(--text-primary, #463836);
   font-size: 32rpx;
   font-weight: 800;
 }
 
 .diagnosis-kpi-label {
   margin-top: 6rpx;
-  color: #8a7b74;
+  color: var(--text-secondary, #8a7b74);
   font-size: 22rpx;
 }
 
 .diagnosis-section-title {
   margin-top: 24rpx;
   margin-bottom: 12rpx;
-  color: #463836;
+  color: var(--text-primary, #463836);
   font-size: 24rpx;
   font-weight: 700;
 }
@@ -755,7 +755,7 @@
 
 .diagnosis-bar-label {
   width: 84rpx;
-  color: #625551;
+  color: var(--text-secondary, #625551);
   font-size: 22rpx;
 }
 
@@ -763,20 +763,20 @@
   flex: 1;
   height: 16rpx;
   border-radius: 999rpx;
-  background: #efe6e0;
+  background: var(--bg-card-soft, #efe6e0);
   overflow: hidden;
 }
 
 .diagnosis-bar-fill {
   height: 100%;
   border-radius: 999rpx;
-  background: #74575b;
+  background: var(--accent, #74575b);
 }
 
 .diagnosis-bar-count {
   width: 68rpx;
   text-align: right;
-  color: #7d6d66;
+  color: var(--text-secondary, #7d6d66);
   font-size: 22rpx;
 }
 
@@ -784,8 +784,8 @@
   margin-top: 20rpx;
   padding: 16rpx 20rpx;
   border-radius: 18rpx;
-  background: #f2e5e6;
-  color: #5e4649;
+  background: var(--bg-pill-active, #f2e5e6);
+  color: var(--text-primary, #5e4649);
   font-size: 23rpx;
   line-height: 1.5;
 }
@@ -797,7 +797,7 @@
 }
 
 .diagnosis-tip-item {
-  color: #625551;
+  color: var(--text-secondary, #625551);
   font-size: 23rpx;
   line-height: 1.55;
 }

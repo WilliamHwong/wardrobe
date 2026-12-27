@@ -100,12 +100,12 @@
   width: 160rpx;
   height: 180rpx;
   border-radius: 24rpx;
-  background: #efe2dc;
+  background: var(--bg-card-soft, #efe2dc);
 }
 
 .record-gallery-title {
   margin-top: 8rpx;
-  color: #6d5d59;
+  color: var(--text-secondary, #6d5d59);
   font-size: 20rpx;
   line-height: 1.5;
 }
@@ -114,8 +114,8 @@
   width: 76rpx;
   height: 76rpx;
   border-radius: 999rpx;
-  background: #f0e5df;
-  color: #6f5b57;
+  background: var(--bg-card-soft, #f0e5df);
+  color: var(--text-secondary, #6f5b57);
   font-size: 24rpx;
   font-weight: 700;
   display: flex;
@@ -126,7 +126,7 @@
 
 .record-action {
   margin-top: 22rpx;
-  color: #74575b;
+  color: var(--accent, #74575b);
   font-size: 24rpx;
   font-weight: 700;
 }
@@ -137,7 +137,7 @@
 }
 
 .empty-title {
-  color: #4e403d;
+  color: var(--text-primary, #4e403d);
   font-size: 30rpx;
   font-weight: 700;
   margin-bottom: 10rpx;

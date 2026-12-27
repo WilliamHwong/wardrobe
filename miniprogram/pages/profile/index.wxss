@@ -13,8 +13,8 @@
   width: 124rpx;
   height: 124rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.62);
-  color: #74575b;
+  background: var(--bg-card, rgba(255, 255, 255, 0.62));
+  color: var(--accent, #74575b);
   font-size: 48rpx;
   font-weight: 700;
   display: flex;
@@ -73,8 +73,8 @@
 .profile-tag {
   padding: 10rpx 16rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.4);
-  color: #624d50;
+  background: var(--bg-pill, rgba(255, 255, 255, 0.4));
+  color: var(--text-primary, #624d50);
   font-size: 20rpx;
   font-weight: 700;
 }
@@ -168,13 +168,13 @@
   max-height: calc(100vh - 160rpx);
   padding: 34rpx 28rpx;
   border-radius: 32rpx;
-  background: #fff8f5;
+  background: var(--bg-card, #fff8f5);
   box-sizing: border-box;
   overflow-y: auto;
 }
 
 .login-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 36rpx;
   font-weight: 800;
   text-align: center;
@@ -182,7 +182,7 @@
 
 .login-desc {
   margin-top: 14rpx;
-  color: #786867;
+  color: var(--text-secondary, #786867);
   font-size: 24rpx;
   line-height: 1.7;
 }
@@ -193,7 +193,7 @@
   padding: 14rpx 12rpx;
   border: 0;
   border-radius: 28rpx;
-  background: #f1dfd8;
+  background: var(--bg-pill-active, #f1dfd8);
   display: flex;
   align-items: center;
   gap: 12rpx;
@@ -212,7 +212,7 @@
 }
 
 .login-avatar-tip {
-  color: #5d4a49;
+  color: var(--text-primary, #5d4a49);
   font-size: 24rpx;
   font-weight: 700;
 }
@@ -222,8 +222,8 @@
   height: 92rpx;
   padding: 0 24rpx;
   border-radius: 24rpx;
-  background: #ffffff;
-  color: #3d2f2d;
+  background: var(--bg-card-soft, #ffffff);
+  color: var(--text-primary, #3d2f2d);
   font-size: 28rpx;
   box-sizing: border-box;
 }
@@ -252,7 +252,7 @@
 }
 
 .measure-label {
-  color: #5d4a49;
+  color: var(--text-primary, #5d4a49);
   font-size: 26rpx;
   font-weight: 700;
 }
@@ -264,18 +264,18 @@
   margin-top: 12rpx;
   padding: 0 24rpx;
   border-radius: 24rpx;
-  background: #ffffff;
+  background: var(--bg-card-soft, #ffffff);
 }
 
 .measure-input {
   flex: 1;
   height: 92rpx;
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 28rpx;
 }
 
 .measure-unit {
-  color: #8d817b;
+  color: var(--text-secondary, #8d817b);
   font-size: 26rpx;
   font-weight: 700;
 }
@@ -302,14 +302,14 @@
   min-height: 92rpx;
   padding: 0 24rpx;
   border-radius: 24rpx;
-  background: #ffffff;
+  background: var(--bg-card-soft, #ffffff);
   border: 2rpx solid transparent;
   box-sizing: border-box;
 }
 
 .preference-sheet-option-active {
-  border-color: rgba(116, 87, 91, 0.28);
-  background: #f4e7e0;
+  border-color: var(--accent, rgba(116, 87, 91, 0.28));
+  background: var(--bg-pill-active, #f4e7e0);
 }
 
 .preference-sheet-option-text {

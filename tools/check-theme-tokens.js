@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Validates all registered themes for required CSS tokens, metadata, and WCAG AA contrast.
+// Validates all registered themes for required CSS tokens, metadata, WCAG AA contrast,
+// and ensures miniprogram WXSS files do not introduce bare hardcoded #hex colors outside var(--...).
 "use strict";
 
+const fs = require("node:fs");
+const path = require("node:path");
 const { THEME_LIST, REQUIRED_TOKENS } = require("../miniprogram/themes");
 const { contrastRatio } = require("../miniprogram/utils/theme-contrast");
 
@@ -47,6 +50,45 @@ THEME_LIST.forEach((theme) => {
   }
 });
 
+// Scan all WXSS files under miniprogram/ for bare #hex literals outside var(--token, #fallback)
+// and outside root CSS custom property declarations (`--token: #hex;`).
+function collectWxssFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectWxssFiles(full, out);
+    } else if (entry.isFile() && entry.name.endsWith(".wxss")) {
+      out.push(full);
+    }
+  });
+  return out;
+}
+
+const repoRoot = path.resolve(__dirname, "..");
+const wxssFiles = collectWxssFiles(path.join(repoRoot, "miniprogram"));
+
+function stripVarFallbacks(line) {
+  return line.replace(/var\(\s*--[a-zA-Z0-9_-]+\s*,[^)]*\)/g, "var(--token)");
+}
+
+wxssFiles.forEach((filePath) => {
+  const rel = path.relative(repoRoot, filePath).replace(/\\/g, "/");
+  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  lines.forEach((rawLine, index) => {
+    const line = rawLine.replace(/\/\*.*?\*\//g, "");
+    // Allow CSS variable declarations like `--status-danger: #b44b4b;`
+    if (/^\s*--[a-zA-Z0-9_-]+\s*:/.test(line)) {
+      return;
+    }
+    const stripped = stripVarFallbacks(line);
+    const bareHex = stripped.match(/#[0-9a-fA-F]{3,8}\b/g);
+    if (bareHex && bareHex.length) {
+      failures.push(`Bare hardcoded hex in ${rel}:${index + 1} (${bareHex.join(", ")}) — wrap in var(--token, ...)`);
+    }
+  });
+});
+
 if (failures.length) {
   console.error("Theme token validation failed:");
   failures.forEach((msg, idx) => console.error(`  ${idx + 1}. ${msg}`));
@@ -54,5 +96,5 @@ if (failures.length) {
 }
 
 console.log(
-  `Theme token check passed: ${THEME_LIST.length} themes, ${REQUIRED_TOKENS.length} required tokens each, WCAG AA verified.`
+  `Theme token check passed: ${THEME_LIST.length} themes, ${REQUIRED_TOKENS.length} required tokens each, WCAG AA verified, ${wxssFiles.length} WXSS files free of bare hex colors.`
 );

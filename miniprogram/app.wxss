@@ -1,4 +1,10 @@
 page {
+  --overlay-text: #fff8f5;
+  --status-danger: #b44b4b;
+  --status-warn: #ff743a;
+  --status-success: #4f5a4e;
+  --disabled-start: #c8beb8;
+  --disabled-end: #ddd5d0;
   background: var(--bg-page, #f7f1ec);
   color: var(--text-primary, #57453c);
   min-height: 100%;

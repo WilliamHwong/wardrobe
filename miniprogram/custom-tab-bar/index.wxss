@@ -55,7 +55,7 @@
 
 .tab-dot-active {
   width: 28rpx;
-  background: #74575b;
+  background: var(--accent, #74575b);
 }
 
 .tab-short {
