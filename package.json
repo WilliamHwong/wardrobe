@@ -9,6 +9,7 @@
   "scripts": {
     "setup": "cd cloudfunctions/aiGateway && npm install --no-audit --no-fund --no-save --no-package-lock",
     "test": "node tools/run-tests.js",
+    "test:coverage": "node tools/run-coverage.js",
     "smoke:check": "node tools/smoke-check.js",
     "lint": "node tools/smoke-check.js",
     "check:public": "node tools/check-public-sanitization.js",

@@ -26,9 +26,15 @@ jobs:
         run: npm run check:public
       - name: Repo doctor check
         run: npm run doctor
-      - name: Theme token & WCAG check
+      - name: Theme token, WCAG AA & WXSS hex gate
         run: npm run theme:check
       - name: Smoke check
         run: npm run lint
+      - name: ESLint static check
+        if: matrix.node-version == 22
+        run: npx --yes eslint@8.57.1 --quiet miniprogram cloudfunctions tools --ignore-pattern node_modules --ignore-pattern tools/localdebug/wx-mock.js
       - name: Regression tests
         run: npm test
+      - name: Built-in V8 test coverage summary
+        if: matrix.node-version == 22
+        run: npm run test:coverage
