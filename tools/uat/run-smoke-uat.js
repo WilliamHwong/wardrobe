@@ -103,6 +103,36 @@ async function main() {
     check("wardrobe:diagnosis-sheet", wDiag.showDiagnosisSheet === true, `open=${wDiag.showDiagnosisSheet}`);
     await page.callMethod("onCloseDiagnosisSheet");
 
+    // 2b. Wardrobe color-palette filter & batch mode (v1.2.0)
+    const paletteChips = await page.$$(".palette-chip");
+    if (paletteChips.length >= 2) {
+      await paletteChips[1].tap();
+      await sleep(300);
+    }
+    const wPal = await page.data();
+    check("wardrobe:tap-color-palette", wPal.activeColorPalette === "neutral", `palette=${wPal.activeColorPalette}`);
+    if (paletteChips.length >= 1) {
+      await paletteChips[0].tap();
+      await sleep(250);
+    }
+
+    const batchBtn = await page.$(".wardrobe-batch-btn");
+    if (batchBtn) await batchBtn.tap();
+    await sleep(300);
+    const wBatchOn = await page.data();
+    const selectAllEl = await page.$(".wardrobe-batch-count");
+    if (selectAllEl) await selectAllEl.tap();
+    await sleep(250);
+    const wBatchSel = await page.data();
+    if (batchBtn) await batchBtn.tap();
+    await sleep(250);
+    const wBatchOff = await page.data();
+    check(
+      "wardrobe:batch-mode-flow",
+      wBatchOn.batchMode === true && wBatchOff.batchMode === false,
+      `selected=${wBatchSel.selectedBatchCount}`
+    );
+
     // 3. Travel
     await miniProgram.switchTab("/pages/travel/index");
     await sleep(1000);
@@ -142,6 +172,14 @@ async function main() {
     check("profile:diagnostics-sheet",
       pDiag.showDiagnosticsSheet === true && pDiag.diagnosticsReport && pDiag.diagnosticsReport.rows.length === 6,
       `rows=${pDiag.diagnosticsReport && pDiag.diagnosticsReport.rows.length}`);
+    await page.callMethod("onRunCloudEnvCheckTap");
+    await sleep(350);
+    const pEnv = await page.data();
+    check(
+      "profile:diagnostics-envcheck",
+      Boolean(pEnv.envCheckReport && pEnv.envCheckReport.checked && Array.isArray(pEnv.envCheckReport.rows) && pEnv.envCheckReport.rows.length >= 1),
+      `summary=${pEnv.envCheckReport && pEnv.envCheckReport.summary}`
+    );
     await page.callMethod("onCloseDiagnosticsSheet");
 
     for (const sub of [

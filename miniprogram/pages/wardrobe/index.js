@@ -1883,13 +1883,13 @@ Page({
     }
 
     const category = event.currentTarget.dataset.category;
-    await app.updateState({
-      wardrobeCategory: category
-    });
     this.setData({
       currentCategory: category
     });
     await this.syncPage();
+    app.updateState({
+      wardrobeCategory: category
+    }).catch(() => {});
   },
 
   async onToggleFavorite(event) {
