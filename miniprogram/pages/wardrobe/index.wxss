@@ -801,3 +801,176 @@
   font-size: 23rpx;
   line-height: 1.55;
 }
+
+.wardrobe-batch-btn {
+  flex-shrink: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: var(--bg-card-soft, #f3e9e3);
+  color: var(--text-primary, #5d4a49);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.wardrobe-batch-btn-active {
+  background: var(--accent, #74575b);
+  color: var(--accent-text, #ffffff);
+}
+
+.palette-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14rpx;
+}
+
+.palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--bg-card-soft, #ece6e2);
+  color: var(--text-secondary, #7c706a);
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.palette-chip-active {
+  background: var(--bg-pill-active, #ead5d7);
+  color: var(--text-primary, #5d4749);
+}
+
+.palette-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--border-color, #eae0d8);
+}
+
+.wardrobe-card-selected {
+  box-shadow: 0 0 0 4rpx var(--accent, #74575b);
+}
+
+.wardrobe-batch-check {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  z-index: 4;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 999rpx;
+  border: 3rpx solid var(--accent, #74575b);
+  background: var(--bg-card, rgba(255, 255, 255, 0.85));
+  color: var(--accent-text, #ffffff);
+  font-size: 24rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wardrobe-batch-check-active {
+  background: var(--accent, #74575b);
+}
+
+.wardrobe-batch-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(132rpx + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 24rpx;
+  border-radius: 28rpx;
+  background: var(--bg-card, #ffffff);
+  border: 1rpx solid var(--border-color, #eae0d8);
+  box-shadow: var(--shadow-card, 0 12rpx 32rpx rgba(0, 0, 0, 0.14));
+}
+
+.wardrobe-batch-count {
+  color: var(--text-primary, #57453c);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.wardrobe-batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.wardrobe-batch-action {
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--bg-pill-active, #e9d8d0);
+  color: var(--text-primary, #57453c);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.wardrobe-batch-action-danger {
+  background: var(--status-danger, #b44b4b);
+  color: var(--overlay-text, #fff8f5);
+}
+
+.wardrobe-image-fallback {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 280rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  border-radius: 24rpx;
+  background: var(--bg-card-soft, #f4ece6);
+}
+
+.wardrobe-image-fallback-text {
+  color: var(--text-secondary, #968379);
+  font-size: 22rpx;
+}
+
+.wardrobe-image-fallback-action {
+  color: var(--accent, #74575b);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.wardrobe-skeleton-card {
+  pointer-events: none;
+}
+
+.wardrobe-skeleton-img {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 24rpx;
+  background: var(--bg-card-soft, #efe6e0);
+}
+
+.wardrobe-skeleton-line {
+  height: 24rpx;
+  margin-top: 14rpx;
+  border-radius: 12rpx;
+  background: var(--bg-card-soft, #efe6e0);
+}
+
+.wardrobe-skeleton-line-short {
+  width: 56%;
+}
+
+.editor-similar-notice {
+  margin-top: 18rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 16rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  line-height: 1.5;
+}

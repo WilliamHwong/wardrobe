@@ -441,3 +441,7 @@
 .diagnostics-value-warn {
   opacity: 0.78;
 }
+
+.diagnostics-row-cloud {
+  border-left: 6rpx solid var(--accent, #74575b);
+}

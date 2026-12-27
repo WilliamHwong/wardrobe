@@ -46,6 +46,13 @@
       <view wx:if="{{searchKeyword}}" class="wardrobe-search-clear" bindtap="onClearSearch">✕</view>
     </view>
     <view class="wardrobe-sort-btn" bindtap="onSortTap">{{sortLabel}} ▾</view>
+    <view
+      wx:if="{{isLoggedIn}}"
+      class="wardrobe-batch-btn {{batchMode ? 'wardrobe-batch-btn-active' : ''}}"
+      bindtap="onToggleBatchMode"
+    >
+      {{batchMode ? '完成' : '批量'}}
+    </view>
   </view>
 
   <view class="section">
@@ -67,6 +74,23 @@
     </scroll-view>
   </view>
 
+  <view class="section">
+    <scroll-view scroll-x class="tags-scroll" show-scrollbar="{{false}}">
+      <view class="palette-row">
+        <view
+          wx:for="{{colorPalettes}}"
+          wx:key="id"
+          class="palette-chip {{activeColorPalette === item.id ? 'palette-chip-active' : ''}}"
+          data-palette="{{item.id}}"
+          bindtap="onColorPaletteTap"
+        >
+          <view class="palette-dot" style="background: {{item.swatch}};"></view>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
   <view wx:if="{{uploadJobs.length}}" class="section wardrobe-upload-jobs">
     <view wx:for="{{uploadJobs}}" wx:key="id" class="wardrobe-upload-job">
       <text class="wardrobe-upload-job-status">{{item.status === 'failed' ? item.message : (item.status === 'uploading' ? '上传中...' : '排队中...')}}</text>
@@ -76,17 +100,40 @@
   </view>
 
   <view class="section wardrobe-grid">
-    <block wx:if="{{isLoggedIn}}">
+    <block wx:if="{{initialLoading && !items.length}}">
+      <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="wardrobe-card wardrobe-skeleton-card">
+        <view class="wardrobe-skeleton-img"></view>
+        <view class="wardrobe-skeleton-line wardrobe-skeleton-line-short"></view>
+        <view class="wardrobe-skeleton-line"></view>
+      </view>
+    </block>
+    <block wx:elif="{{isLoggedIn}}">
       <view
         wx:for="{{items}}"
         wx:key="id"
-        class="wardrobe-card"
+        class="wardrobe-card {{batchMode && selectedBatchMap[item.id] ? 'wardrobe-card-selected' : ''}}"
         data-id="{{item.id}}"
         bindtap="onItemTap"
       >
         <view class="wardrobe-image-wrap">
           <view class="wardrobe-image-base"></view>
-          <image class="wardrobe-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.displayImage}}"></image>
+          <image
+            wx:if="{{!brokenImageMap[item.id]}}"
+            class="wardrobe-image"
+            mode="aspectFill"
+            lazy-load="{{true}}"
+            webp="{{true}}"
+            src="{{item.displayImage}}"
+            data-id="{{item.id}}"
+            binderror="onWardrobeImageError"
+          ></image>
+          <view wx:else class="wardrobe-image-fallback" data-id="{{item.id}}" catchtap="onRetryWardrobeImage">
+            <text class="wardrobe-image-fallback-text">图片加载失败</text>
+            <text class="wardrobe-image-fallback-action">点击重试</text>
+          </view>
+          <view wx:if="{{batchMode}}" class="wardrobe-batch-check {{selectedBatchMap[item.id] ? 'wardrobe-batch-check-active' : ''}}">
+            {{selectedBatchMap[item.id] ? '✓' : ''}}
+          </view>
           <view wx:if="{{item.isProcessing}}" class="wardrobe-processing-mask">
             <view class="wardrobe-processing-title">{{item.processingTitle}}</view>
             <view class="wardrobe-processing-text">{{item.processingText}}</view>
@@ -151,10 +198,19 @@
         <view class="wardrobe-badge">{{item.badge}}</view>
       </view>
     </block>
-    <view wx:if="{{!items.length}}" class="wardrobe-empty">{{emptyText}}</view>
+    <view wx:if="{{!items.length && !initialLoading}}" class="wardrobe-empty">{{emptyText}}</view>
   </view>
 
-  <view wx:if="{{isLoggedIn}}" class="floating-fab" bindtap="onImportTap">录入
+  <view wx:if="{{batchMode && isLoggedIn}}" class="wardrobe-batch-bar">
+    <view class="wardrobe-batch-count" bindtap="onBatchSelectAll">已选 {{selectedBatchCount}} 件 · 全选</view>
+    <view class="wardrobe-batch-actions">
+      <view class="wardrobe-batch-action" bindtap="onBatchTagSeason">加季节</view>
+      <view class="wardrobe-batch-action" bindtap="onBatchMarkIdle">标闲置</view>
+      <view class="wardrobe-batch-action wardrobe-batch-action-danger" bindtap="onBatchDelete">删除</view>
+    </view>
+  </view>
+
+  <view wx:if="{{isLoggedIn && !batchMode}}" class="floating-fab" bindtap="onImportTap">录入
     <image
       class="floating-fab-icon"
       mode="aspectFit"
@@ -255,6 +311,10 @@
         />
       </view>
 
+      <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
+        {{similarItemsHint}}
+      </view>
+
       <view class="sheet-actions editor-actions">
         <button
           wx:if="{{editForm.id}}"
@@ -312,6 +372,10 @@
       <view class="diagnosis-section-title">优化建议</view>
       <view class="diagnosis-tips">
         <view wx:for="{{diagnosisReport.tips}}" wx:key="*this" class="diagnosis-tip-item">• {{item}}</view>
+      </view>
+
+      <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
+        {{similarItemsHint}}
       </view>
 
       <view class="sheet-actions editor-actions">

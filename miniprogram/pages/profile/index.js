@@ -8,8 +8,9 @@ const {
 } = require("../../utils/data");
 const { shouldShowStep, advanceStep, skipOnboarding } = require("../../utils/onboarding");
 const { exportWardrobeJson, exportWardrobeCsv } = require("../../utils/wardrobe-export");
-const { mergeImportedWardrobeBackup } = require("../../utils/wardrobe-backup-merge");
+const { mergeImportedWardrobeAuto } = require("../../utils/wardrobe-backup-merge");
 const { buildProfileDiagnostics } = require("../../utils/profile-diagnostics");
+const { formatEnvCheckResult } = require("../../utils/env-check-summary");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -384,7 +385,9 @@ Page({
     allowThemeSwitch: ALLOW_RUNTIME_THEME_SWITCH,
     themeOptions: listThemes(),
     showDiagnosticsSheet: false,
-    diagnosticsReport: { summaryBadge: "", rows: [] }
+    diagnosticsReport: { summaryBadge: "", rows: [] },
+    envCheckPending: false,
+    envCheckReport: null
   },
 
   onShow() {
@@ -411,7 +414,7 @@ Page({
       itemList: [
         "复制 JSON 备份（含完整结构）",
         "复制 CSV 表格（Excel 兼容）",
-        "从剪贴板恢复 JSON 备份（去重合并）"
+        "从剪贴板恢复备份（支持 JSON / CSV，自动同步）"
       ],
       success: (res) => {
         const idx = res && res.tapIndex;
@@ -444,24 +447,29 @@ Page({
         const raw = String((clip && clip.data) || "").trim();
         const state = app.getState ? app.getState() : {};
         const existing = Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [];
-        const result = mergeImportedWardrobeBackup(existing, raw);
+        const result = mergeImportedWardrobeAuto(existing, raw);
         if (!result.ok) {
-          wx.showToast({ title: "剪贴板不是有效的衣橱 JSON 备份", icon: "none" });
+          wx.showToast({ title: "剪贴板不是有效的衣橱 JSON 或 CSV 备份", icon: "none" });
           return;
         }
         if (result.addedCount === 0) {
           wx.showToast({ title: `无需导入（已跳过 ${result.skippedCount} 件重复单品）`, icon: "none" });
           return;
         }
+        const canCloudSync = Boolean(app && app.globalData && app.globalData.cloudReady && state.auth && state.auth.isLoggedIn);
+        const formatLabel = result.format === "csv" ? "CSV" : "JSON";
         wx.showModal({
-          title: "确认恢复备份",
-          content: `检测到 ${result.addedCount} 件新单品（跳过 ${result.skippedCount} 件已有单品），是否安全合并到当前衣橱？`,
+          title: `确认恢复 ${formatLabel} 备份`,
+          content: `检测到 ${result.addedCount} 件新单品（跳过 ${result.skippedCount} 件已有单品），${canCloudSync ? "将安全合并并增量同步至云端衣橱" : "将安全合并至本地衣橱"}。`,
           confirmText: "合并恢复",
           success: async (modalRes) => {
             if (!modalRes || !modalRes.confirm) return;
-            await app.updateState({ wardrobeItems: result.mergedItems }, { sync: false });
+            await app.updateState({ wardrobeItems: result.mergedItems }, { sync: canCloudSync });
             this.syncPage();
-            wx.showToast({ title: `已恢复 ${result.addedCount} 件单品`, icon: "none" });
+            wx.showToast({
+              title: canCloudSync ? `已恢复 ${result.addedCount} 件并同步云端` : `已恢复 ${result.addedCount} 件单品`,
+              icon: "none"
+            });
           }
         });
       },
@@ -490,6 +498,32 @@ Page({
 
   onCloseDiagnosticsSheet() {
     this.setData({ showDiagnosticsSheet: false });
+  },
+
+  async onRunCloudEnvCheckTap() {
+    if (this.data.envCheckPending) return;
+    if (!(app && app.globalData && app.globalData.cloudReady && wx.cloud && typeof wx.cloud.callFunction === "function")) {
+      this.setData({
+        envCheckReport: formatEnvCheckResult(null, new Error("wx.cloud 未初始化（离线演示模式）"))
+      });
+      return;
+    }
+    this.setData({ envCheckPending: true });
+    try {
+      const res = await wx.cloud.callFunction({
+        name: "aiGateway",
+        data: { action: "envCheck" }
+      });
+      this.setData({
+        envCheckReport: formatEnvCheckResult(res && res.result, null)
+      });
+    } catch (error) {
+      this.setData({
+        envCheckReport: formatEnvCheckResult(null, error)
+      });
+    } finally {
+      this.setData({ envCheckPending: false });
+    }
   },
 
   onDiagnosticsPanelTap() {},

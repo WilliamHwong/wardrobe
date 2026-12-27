@@ -1,7 +1,8 @@
-// Pure deduplicating JSON backup restore helper for Wardrobe items.
+// Pure deduplicating JSON & CSV backup restore helper for Wardrobe items.
 "use strict";
 
 const { parseWardrobeJsonBackup } = require("./wardrobe-export");
+const { parseWardrobeCsvBackup } = require("./wardrobe-csv");
 
 function makeDedupKey(item) {
   const title = String((item && (item.title || item.name)) || "").trim().toLowerCase();
@@ -9,23 +10,10 @@ function makeDedupKey(item) {
   return `${category}::${title}`;
 }
 
-function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
+function mergeParsedItems(existingItems, incomingItems, options) {
   const opts = options || {};
   const nowIso = opts.nowIso || new Date().toISOString();
   const idPrefix = opts.idPrefix || `restored-${Date.now()}`;
-
-  let parsed;
-  try {
-    parsed = parseWardrobeJsonBackup(rawJsonText);
-  } catch (error) {
-    return {
-      ok: false,
-      error: (error && error.message) || "INVALID_BACKUP_JSON",
-      mergedItems: Array.isArray(existingItems) ? existingItems.slice() : [],
-      addedCount: 0,
-      skippedCount: 0
-    };
-  }
 
   const base = Array.isArray(existingItems) ? existingItems.slice() : [];
   const seenIds = new Set();
@@ -37,7 +25,8 @@ function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
     seenKeys.add(makeDedupKey(item));
   });
 
-  const incoming = Array.isArray(parsed && parsed.items) ? parsed.items : [];
+  const incoming = Array.isArray(incomingItems) ? incomingItems : [];
+  const addedItems = [];
   let addedCount = 0;
   let skippedCount = 0;
 
@@ -63,7 +52,7 @@ function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
     seenIds.add(nextId);
     seenKeys.add(dedupKey);
 
-    base.push({
+    const created = {
       id: nextId,
       title,
       name: title,
@@ -81,7 +70,9 @@ function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
       createdAt: nowIso,
       updatedAt: nowIso,
       restoredFromBackup: true
-    });
+    };
+    base.push(created);
+    addedItems.push(created);
     addedCount += 1;
   });
 
@@ -89,11 +80,69 @@ function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
     ok: true,
     error: "",
     mergedItems: base,
+    addedItems,
     addedCount,
     skippedCount
   };
 }
 
+function mergeImportedWardrobeBackup(existingItems, rawJsonText, options) {
+  let parsed;
+  try {
+    parsed = parseWardrobeJsonBackup(rawJsonText);
+  } catch (error) {
+    return {
+      ok: false,
+      error: (error && error.message) || "INVALID_BACKUP_JSON",
+      format: "json",
+      mergedItems: Array.isArray(existingItems) ? existingItems.slice() : [],
+      addedItems: [],
+      addedCount: 0,
+      skippedCount: 0
+    };
+  }
+  return Object.assign({ format: "json" }, mergeParsedItems(existingItems, parsed.items, options));
+}
+
+function mergeImportedWardrobeCsv(existingItems, rawCsvText, options) {
+  let parsed;
+  try {
+    parsed = parseWardrobeCsvBackup(rawCsvText);
+  } catch (error) {
+    return {
+      ok: false,
+      error: (error && error.message) || "INVALID_BACKUP_CSV",
+      format: "csv",
+      mergedItems: Array.isArray(existingItems) ? existingItems.slice() : [],
+      addedItems: [],
+      addedCount: 0,
+      skippedCount: 0
+    };
+  }
+  return Object.assign({ format: "csv" }, mergeParsedItems(existingItems, parsed.items, options));
+}
+
+function mergeImportedWardrobeAuto(existingItems, rawText, options) {
+  const trimmed = String(rawText || "").replace(/^\uFEFF/, "").trim();
+  if (!trimmed) {
+    return {
+      ok: false,
+      error: "EMPTY_BACKUP_TEXT",
+      format: "unknown",
+      mergedItems: Array.isArray(existingItems) ? existingItems.slice() : [],
+      addedItems: [],
+      addedCount: 0,
+      skippedCount: 0
+    };
+  }
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    return mergeImportedWardrobeBackup(existingItems, trimmed, options);
+  }
+  return mergeImportedWardrobeCsv(existingItems, trimmed, options);
+}
+
 module.exports = {
-  mergeImportedWardrobeBackup
+  mergeImportedWardrobeBackup,
+  mergeImportedWardrobeCsv,
+  mergeImportedWardrobeAuto
 };

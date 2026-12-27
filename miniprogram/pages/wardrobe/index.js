@@ -20,6 +20,14 @@ const {
   matchStatusTag
 } = require("../../utils/wardrobe-item-helpers");
 const {
+  COLOR_PALETTE_GROUPS,
+  matchColorPalette,
+  applyBatchSeasonTag,
+  applyBatchIdleFlag,
+  applyBatchDelete,
+  findSimilarWardrobeItems
+} = require("../../utils/wardrobe-batch");
+const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
   ONE_PIECE_DRESS_KEYWORDS,
@@ -1361,6 +1369,14 @@ Page({
     editorCategories: wardrobeCategories,
     currentCategory: "all",
     statusTags: buildStatusList([], {}, ""),
+    colorPalettes: COLOR_PALETTE_GROUPS,
+    activeColorPalette: "all",
+    initialLoading: true,
+    brokenImageMap: {},
+    batchMode: false,
+    selectedBatchMap: {},
+    selectedBatchCount: 0,
+    similarItemsHint: "",
     items: [],
     uploadJobs: [],
     favoriteMap: {},
@@ -1558,6 +1574,7 @@ Page({
     const statusTags = buildStatusList(categoryItems, favoriteMap, this.data.activeTag);
     const filteredItems = categoryItems
       .filter((item) => matchStatusTag(item, this.data.activeTag, favoriteMap))
+      .filter((item) => matchColorPalette(item, this.data.activeColorPalette))
       .filter((item) => matchSearchKeyword(item, this.data.searchKeyword));
     const items = sortWardrobeItems(filteredItems, this.data.sortKey, favoriteMap).map((item) => {
       const processingOverlay = getProcessingOverlay(item);
@@ -1584,6 +1601,7 @@ Page({
     const diagnosisReport = buildWardrobeDiagnosis(wardrobeItems, favoriteMap);
 
     this.setData({
+      initialLoading: false,
       categories,
       editorCategories: wardrobeCategories,
       currentCategory: nextCategory,
@@ -2193,6 +2211,10 @@ Page({
     }
 
     const { id } = event.currentTarget.dataset;
+    if (this.data.batchMode) {
+      this.toggleBatchSelection(id);
+      return;
+    }
     const items = getUserWardrobeItems(editable.state).map((item, index) =>
       normalizeWardrobeItem(item, index)
     );
@@ -2205,10 +2227,12 @@ Page({
       buildEditForm(currentItem, currentItem.category),
       this._previewUrlMap || {}
     );
+    const similar = findSimilarWardrobeItems(items, currentItem);
     this._editFormBaseline = clone(editForm);
     this.setData({
       showEditorSheet: true,
-      editForm
+      editForm,
+      similarItemsHint: similar.summary
     }, () => this.syncEditorTabBarVisibility());
     this.hydrateEditFormImage(editForm.detailImage || editForm.image);
   },
@@ -2614,8 +2638,133 @@ Page({
       showDiagnosisSheet: false,
       currentCategory: "all",
       activeTag: "idle",
+      activeColorPalette: "all",
       searchKeyword: ""
     });
     this.syncPage();
+  },
+
+  onColorPaletteTap(event) {
+    const palette = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.palette) || "all");
+    this.setData({
+      activeColorPalette: this.data.activeColorPalette === palette ? "all" : palette
+    });
+    this.syncPage();
+  },
+
+  onWardrobeImageError(event) {
+    const id = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.id) || "");
+    if (!id) return;
+    const nextBroken = Object.assign({}, this.data.brokenImageMap, { [id]: true });
+    this.setData({ brokenImageMap: nextBroken });
+  },
+
+  onRetryWardrobeImage(event) {
+    const id = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.id) || "");
+    if (!id) return;
+    const nextBroken = Object.assign({}, this.data.brokenImageMap);
+    delete nextBroken[id];
+    this.setData({ brokenImageMap: nextBroken });
+    this.syncPage();
+  },
+
+  async onToggleBatchMode() {
+    if (!(await app.requireLoginAction())) return;
+    const nextMode = !this.data.batchMode;
+    this.setData({
+      batchMode: nextMode,
+      selectedBatchMap: {},
+      selectedBatchCount: 0
+    });
+  },
+
+  toggleBatchSelection(id) {
+    const itemId = String(id || "").trim();
+    if (!itemId) return;
+    const nextMap = Object.assign({}, this.data.selectedBatchMap);
+    if (nextMap[itemId]) {
+      delete nextMap[itemId];
+    } else {
+      nextMap[itemId] = true;
+    }
+    this.setData({
+      selectedBatchMap: nextMap,
+      selectedBatchCount: Object.keys(nextMap).length
+    });
+  },
+
+  onBatchSelectAll() {
+    const visible = Array.isArray(this.data.items) ? this.data.items : [];
+    const allSelected = visible.length > 0 && visible.every((i) => this.data.selectedBatchMap[i.id]);
+    const nextMap = {};
+    if (!allSelected) {
+      visible.forEach((i) => {
+        if (i && i.id) nextMap[i.id] = true;
+      });
+    }
+    this.setData({
+      selectedBatchMap: nextMap,
+      selectedBatchCount: Object.keys(nextMap).length
+    });
+  },
+
+  async onBatchTagSeason() {
+    if (!this.data.selectedBatchCount) {
+      wx.showToast({ title: "请先勾选单品", icon: "none" });
+      return;
+    }
+    const seasons = ["春", "夏", "秋", "冬"];
+    wx.showActionSheet({
+      itemList: seasons.map((s) => `批量添加「${s}季」标签`),
+      success: async (res) => {
+        const picked = seasons[res.tapIndex];
+        if (!picked) return;
+        const editable = await this.ensureWardrobeEditable();
+        if (!editable) return;
+        const current = getUserWardrobeItems(editable.state).map((item, idx) => normalizeWardrobeItem(item, idx));
+        const result = applyBatchSeasonTag(current, this.data.selectedBatchMap, picked);
+        await app.updateState({ wardrobeItems: result.items });
+        this.setData({ batchMode: false, selectedBatchMap: {}, selectedBatchCount: 0 });
+        await this.syncPage();
+        wx.showToast({ title: `已为 ${result.updatedCount} 件添加「${picked}」`, icon: "none" });
+      }
+    });
+  },
+
+  async onBatchMarkIdle() {
+    if (!this.data.selectedBatchCount) {
+      wx.showToast({ title: "请先勾选单品", icon: "none" });
+      return;
+    }
+    const editable = await this.ensureWardrobeEditable();
+    if (!editable) return;
+    const current = getUserWardrobeItems(editable.state).map((item, idx) => normalizeWardrobeItem(item, idx));
+    const result = applyBatchIdleFlag(current, this.data.selectedBatchMap, true);
+    await app.updateState({ wardrobeItems: result.items });
+    this.setData({ batchMode: false, selectedBatchMap: {}, selectedBatchCount: 0 });
+    await this.syncPage();
+    wx.showToast({ title: `已标记 ${result.updatedCount} 件为久未宠幸`, icon: "none" });
+  },
+
+  async onBatchDelete() {
+    const count = this.data.selectedBatchCount;
+    if (!count) {
+      wx.showToast({ title: "请先勾选单品", icon: "none" });
+      return;
+    }
+    const editable = await this.ensureWardrobeEditable();
+    if (!editable) return;
+    const modal = await showModal({
+      title: "批量删除确认",
+      content: `确认删除已勾选的 ${count} 件单品吗？删除后无法恢复。`,
+      confirmColor: "#b44b4b"
+    });
+    if (!modal.confirm) return;
+    const current = getUserWardrobeItems(editable.state).map((item, idx) => normalizeWardrobeItem(item, idx));
+    const result = applyBatchDelete(current, editable.state.favorites || [], this.data.selectedBatchMap);
+    await app.updateState({ wardrobeItems: result.items, favorites: result.favorites });
+    this.setData({ batchMode: false, selectedBatchMap: {}, selectedBatchCount: 0 });
+    await this.syncPage();
+    wx.showToast({ title: `已删除 ${result.removedCount} 件单品`, icon: "none" });
   }
 });
