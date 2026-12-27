@@ -4,7 +4,7 @@
 [![Commercial License](https://img.shields.io/badge/commercial%20license-available-green)](./COMMERCIAL-LICENSE.md)
 [![CI](https://github.com/hwl931674931/wardrobe/actions/workflows/ci.yml/badge.svg)](https://github.com/hwl931674931/wardrobe/actions/workflows/ci.yml)
 
-[简体中文](#中文说明) | [English](#english)
+[简体中文](#中文说明) | [English](#english) | [💡 功能许愿 / 提建议](https://github.com/hwl931674931/wardrobe/issues/new/choose) | [💬 社区讨论 Discussions](https://github.com/hwl931674931/wardrobe/discussions)
 
 ---
 

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 社区交流与晒图 / GitHub Discussions
+    url: https://github.com/hwl931674931/wardrobe/discussions
+    about: 晒出你的衣橱皮肤、分享部署经验或自由讨论 / Showcase skins, share setups, or ask open questions.
   - name: 安全漏洞 / Security vulnerability
     url: https://github.com/hwl931674931/wardrobe/security/advisories/new
     about: 请私下报告安全问题，不要公开提 Issue / Report security issues privately.

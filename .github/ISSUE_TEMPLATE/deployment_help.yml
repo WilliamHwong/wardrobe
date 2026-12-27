@@ -1,0 +1,29 @@
+name: 部署求助 / Deployment help
+description: 微信云开发、环境变量或透明底配置遇到问题，轻量提交求助 / Ask for help with CloudBase deployment or env setup
+title: "[部署求助] "
+labels: [question, deployment]
+body:
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 透明底部署模式 / Cutout mode
+      options:
+        - 模式 A：配套 wardrobe-api (fastapi)
+        - 模式 B：免服务器阿里云直连 (aliyun-dashscope)
+        - 暂未配置透明底（先跑基础衣橱与天气穿搭）
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 卡在哪一步 & 报错现象 / Where are you stuck?
+      description: 简述你操作到的步骤，以及看到的提示语或错误码（请勿粘贴真实 API Key 或 AppSecret）
+      placeholder: 例如：部署完 aiGateway 后点击「实测云端环境」，提示缺失 RELAY_SIGNING_SECRET...
+    validations:
+      required: true
+  - type: textarea
+    id: env_check
+    attributes:
+      label: aiGateway envCheck 脱敏输出（可选）/ Sanitized envCheck output (optional)
+      description: 可在小程序「个人中心 → 系统与存储自检 → 实测云端环境」或在云开发控制台测试 `{"action":"envCheck"}` 获取（不会包含密钥明文）
+      render: json

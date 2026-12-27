@@ -1,0 +1,27 @@
+name: 新皮肤建议或投稿 / New theme proposal
+description: 推荐一套配色皮肤或认领新皮肤 PR（5 分钟即可参与开源贡献）/ Propose a color palette or claim a new skin PR
+title: "[新皮肤] "
+labels: [enhancement, good first issue]
+body:
+  - type: input
+    id: theme_name
+    attributes:
+      label: 皮肤名称 / Theme name
+      placeholder: 例如：海盐薄荷 / Sea Salt Mint
+    validations:
+      required: true
+  - type: textarea
+    id: palette
+    attributes:
+      label: 期望的主色调（3 个色值或风格描述）/ Palette or vibe
+      description: 可参考 docs/skin-authoring.md，或直接描述你喜欢的风格（如日系无印、深海蓝暗夜、焦糖美拉德等）
+      placeholder: 例如：底色 #f2f7f5、卡片 #ffffff、主强调色 #2f6f62
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: 参与方式 / How would you like to contribute?
+      options:
+        - label: 我只提供配色灵感，期待作者或社区实现
+        - label: 我愿意按 docs/skin-authoring.md 提交 PR（跑通 npm run theme:check）
