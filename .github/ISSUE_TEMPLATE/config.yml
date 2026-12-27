@@ -1,4 +1,4 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
   - name: 社区交流与晒图 / GitHub Discussions
     url: https://github.com/hwl931674931/wardrobe/discussions
