@@ -87,6 +87,8 @@ const tests = [
   "tools/localdebug/test-onboarding.js",
   "tools/localdebug/test-share-util.js",
   "tools/localdebug/test-cloud-error-format.js",
+  "tools/localdebug/test-cloud-domains.js",
+  "tools/localdebug/test-setup-wizard.js",
   "tools/localdebug/test-smoke-check.js",
   "tools/localdebug/test-theme-token-cli.js",
   "tools/localdebug/test-check-public.js",
