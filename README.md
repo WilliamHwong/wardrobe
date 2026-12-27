@@ -170,7 +170,7 @@ flowchart LR
 
 | wardrobe（本仓库） | wardrobe-api | 接口契约 |
 |---|---|---|
-| `v1.1.x` | `v1.1.x`（模式 A 可选；模式 B 无需部署；向下兼容 `v1.0.x`） | `POST/GET /v1/wardrobe/transparent-tasks`、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`、`GET /health/ready`，HMAC 短时令牌（`RELAY_SIGNING_SECRET`） |
+| `v1.2.x` | `v1.2.x`（模式 A 可选；模式 B 无需部署；向下兼容 `v1.0.x` – `v1.1.x`） | `POST/GET /v1/wardrobe/transparent-tasks`、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`、`GET /health/ready`、`GET /health/metrics?format=prometheus`，HMAC 短时令牌（`RELAY_SIGNING_SECRET`） |
 
 更多文档：[阿里云无服务器部署](./docs/deployment-aliyun-serverless.md) · [wardrobe-api 部署](./docs/deployment-wardrobe-api.md) · [CloudBase CLI 批量部署](./docs/cloudbase-cli-deploy.md) · [上线前检查清单](./docs/deployment-checklist.md) · [自定义皮肤指南](./docs/skin-authoring.md) · [自动化 UAT 指南](./docs/uat-guide.md) · [错误码排障](./docs/error-codes.md) · [隐私与合规](./docs/privacy-and-compliance.md) · [升级至 v1.0.0](./docs/upgrade-v1.md)
 
@@ -180,7 +180,9 @@ flowchart LR
 
 ```bash
 npm run setup        # 安装测试所需的云函数依赖
-npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG 校验 + 冒烟检查 + 84 套离线回归测试
+npm run setup:wizard # 交互式向导：快速生成本地 cloudbaserc.json / 皮肤配置与环境变量清单
+npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG/WXSS 门禁 + 冒烟检查 + 90 套离线回归测试
+npm run test:coverage # 运行 Node 内置 V8 测试覆盖率报告
 ```
 
 ### 🔒 隐私与第三方服务说明
@@ -281,8 +283,10 @@ Hit **Compile** in WeChat DevTools and enjoy your own private AI wardrobe manage
 Requires Node.js 18+.
 
 ```bash
-npm run setup        # install cloud-function dependencies needed by tests (pngjs, etc.)
-npm run verify:all   # runs public sanitization guard + doctor + theme WCAG check + smoke check + 84 offline test suites
+npm run setup         # install cloud-function dependencies needed by tests (pngjs, etc.)
+npm run setup:wizard  # interactive wizard to bootstrap local cloudbaserc.json & theme config
+npm run verify:all    # runs public sanitization guard + doctor + theme WCAG/WXSS gate + smoke check + 90 offline test suites
+npm run test:coverage # run built-in Node V8 coverage report
 ```
 
 ### 🔒 Privacy & Third-Party Services

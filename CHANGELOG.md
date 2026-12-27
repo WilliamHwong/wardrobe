@@ -2,6 +2,22 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.2.0] - 2026-12-27
+
+全栈成熟度、多皮肤一致性、架构解耦与自动化工程门禁全面升级。
+
+### Added
+- **衣橱高频效率工具**（`utils/wardrobe-batch`）：支持 6 大色系色盘快捷筛选（复合色智能优先匹配）、批量管理模式（全选、批量打季节标签、批量标记闲置、批量删除），编辑单品时自动检测并提示同品类同色系相似单品，同时补齐首屏骨架屏与图片加载失败占位重试。
+- **备份恢复云端同步 & CSV 导入**（`utils/wardrobe-csv` + `utils/wardrobe-backup-merge`）：个人中心支持从剪贴板自动识别 JSON / CSV（含中英文表头及 RFC-4180 引号转义）去重合并，登录态自动增量同步写回云端衣橱。
+- **个人中心一键在线 `aiGateway envCheck` 探活**（`utils/env-check-summary`）：在「系统与存储自检」弹窗内新增「实测云端环境」按钮，实时回显当前生效的抠图模式（模式 A / 模式 B）与缺失环境变量名称（绝不暴露密钥明文）。
+- **交互式初始化向导**（`npm run setup:wizard`）：引导生成已 gitignore 的本地 `cloudbaserc.json`、`project.private.config.json` 与默认皮肤配置，并输出对应部署模式的云端环境变量清单。
+- **自动化工程门禁与发版流水线**：CI 接入 ESLint 静态检查（零报错）与 Node 内置 V8 覆盖率汇总（`npm run test:coverage`）；新增 `.github/dependabot.yml` 与 Tag 自动发 GitHub Release（`.github/workflows/release.yml`）；离线单测增至 **90 套**，真机模拟点击 UAT 扩展至 **16 项**。
+
+### Changed
+- **全站 11 个 WXSS 文件硬编码色值彻底收敛**：将全部 199 处裸 `#hex` 色值统一收口至 CSS 语义变量，并在 `npm run theme:check` 中新增 WXSS 硬编码色值守卫门禁，确保 10 套皮肤（含暗夜模式 `obsidian`）弹窗、卡片与标签视觉完全一致。
+- **阿里云直连抠图边缘与构图升级**（`cloudfunctions/aiGateway/providers/aliyun-alpha.js`）：新增边缘背景色溢去白边（despill）与紧凑裁剪 + 统一留白居中（`centerAndPadRgba`），消除深色皮肤下白边光晕。
+- **云开发客户端按业务域拆解**：将原 2,460 行 `miniprogram/utils/cloud.js` 拆分为 `cloud-core`、`cloud-weather`、`cloud-travel`、`cloud-media`、`cloud-community` 5 个领域模块，`cloud.js` 保持 39 个导出 100% 向后兼容。
+
 ## [v1.1.0] - 2026-12-26
 
 基于 `v1.0.0` 真实人工点击 UAT 反馈，围绕日常体验、备份恢复、自检排障与端到端校验进行成熟度打磨。
@@ -66,6 +82,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.2.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.2.0
 [v1.1.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.1.0
 [v1.0.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.0.0
 [v0.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.4.0
