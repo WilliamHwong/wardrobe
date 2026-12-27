@@ -144,7 +144,10 @@ function createAliyunDashScopeAdapter({
         imageBytes[3] === 71;
       if (isPng) {
         const decoded = PNG.sync.read(imageBytes);
-        const keyed = keyOutBorderBackground(decoded.data, decoded.width, decoded.height, config.alphaTolerance);
+        const keyed = keyOutBorderBackground(decoded.data, decoded.width, decoded.height, config.alphaTolerance, {
+          despill: true,
+          autoCenter: config.autoCenter !== false
+        });
         if (!keyed.alreadyTransparent && keyed.removedPixels > 0) {
           const reencoded = PNG.sync.write({
             width: decoded.width,

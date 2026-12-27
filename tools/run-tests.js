@@ -13,6 +13,7 @@ const tests = [
   "tools/localdebug/test-aliyun-config.js",
   "tools/localdebug/test-aliyun-payload.js",
   "tools/localdebug/test-aliyun-alpha.js",
+  "tools/localdebug/test-aliyun-alpha-polish.js",
   "tools/localdebug/test-aliyun-dashscope.js",
   "tools/localdebug/test-open-meteo.js",
   "tools/localdebug/test-init-cloud-db.js",
