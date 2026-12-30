@@ -41,8 +41,13 @@ function formatEnvCheckResult(payload, error) {
   }
 
   const missing = Array.isArray(payload.missing) ? payload.missing.filter(Boolean) : [];
+  const securityWarnings = Array.isArray(payload.securityWarnings) ? payload.securityWarnings.filter(Boolean) : [];
   const ok = Boolean(payload.ok) && missing.length === 0;
-  const provider = payload.transparentProvider || (payload.provider || "");
+  const provider =
+    payload.transparentProvider ||
+    (payload.wardrobeTransparentRoute && payload.wardrobeTransparentRoute.provider) ||
+    payload.provider ||
+    "";
   const build = String(payload.build || "").trim();
 
   const rows = [
@@ -54,7 +59,7 @@ function formatEnvCheckResult(payload, error) {
     {
       label: "透明底抠图模式",
       value: describeTransparentProvider(provider),
-      ok: Boolean(provider)
+      ok: Boolean(provider) && provider !== "disabled"
     }
   ];
 
@@ -66,10 +71,25 @@ function formatEnvCheckResult(payload, error) {
     });
   }
 
+  if (securityWarnings.length > 0) {
+    rows.push({
+      label: "云端安全体检",
+      value: `${securityWarnings.length} 项提醒：${securityWarnings[0]}`,
+      ok: false
+    });
+  } else if (Array.isArray(payload.securityWarnings)) {
+    rows.push({
+      label: "云端安全体检",
+      value: "密钥与网关安全检查通过",
+      ok: true
+    });
+  }
+
+  const allHealthy = ok && securityWarnings.length === 0;
   return {
     checked: true,
-    ok,
-    summary: ok ? "云端环境就绪" : `待补齐 ${missing.length} 项`,
+    ok: allHealthy,
+    summary: !ok ? `待补齐 ${missing.length} 项` : securityWarnings.length > 0 ? `${securityWarnings.length} 项安全提醒` : "云端环境就绪",
     rows
   };
 }
