@@ -18,6 +18,8 @@ const { buildOotdPosterSpec } = require("../../utils/poster-layout");
 const { renderOotdPosterToContext } = require("../../utils/poster-renderer");
 const { getActiveTheme } = require("../../utils/theme");
 const { evaluateDressCode } = require("../../utils/dress-code");
+const { evaluateFabricCompatibility } = require("../../utils/fabric-compat");
+const { evaluateSilhouetteBalance } = require("../../utils/silhouette-balance");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -2033,6 +2035,8 @@ Page({
       sensitivity: state && state.preferences && state.preferences.tempSensitivity
     });
     const dressCodeAdvice = evaluateDressCode(heroBundleItems, selectedSceneId);
+    const fabricAdvice = evaluateFabricCompatibility(heroBundleItems, this.weatherData);
+    const silhouetteAdvice = evaluateSilhouetteBalance(heroBundleItems);
 
     this.setData({
       selectedScene: selectedSceneId,
@@ -2041,6 +2045,8 @@ Page({
       heroSelectedLook: cachedScene.lookName,
       outfitScoreBadge,
       dressCodeTip: dressCodeAdvice.tipText,
+      fabricCompatTip: fabricAdvice.tipText,
+      silhouetteTip: silhouetteAdvice.tipText,
       canEditHeroSlots: !!authState.isLoggedIn,
       showHeroAiTips,
       heroLookSource,
