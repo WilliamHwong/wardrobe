@@ -470,7 +470,10 @@
       </view>
       <scroll-view wx:if="{{orderImportDrafts.length}}" scroll-y class="order-preview-list">
         <view wx:for="{{orderImportDrafts}}" wx:key="id" class="order-preview-row">
-          <view class="order-preview-title">{{item.title}}</view>
+          <view class="order-preview-main">
+            <view class="order-preview-title">{{item.title}}</view>
+            <view wx:if="{{item.purchaseAdvice}}" class="order-preview-advice">{{item.purchaseAdvice.summaryText}}</view>
+          </view>
           <view class="order-preview-tags">
             <text class="order-preview-tag">{{item.categoryLabel}}</text>
             <text wx:if="{{item.colors.length}}" class="order-preview-tag">{{item.colors[0]}}</text>

@@ -37,6 +37,7 @@ const {
 const { parseOrderTextToDrafts } = require("../../utils/order-import");
 const { evaluateGarmentCareStatus, inferCareProfile } = require("../../utils/garment-care");
 const { buildSeasonalRotationPlan } = require("../../utils/seasonal-rotation");
+const { evaluatePurchaseCandidate } = require("../../utils/purchase-advisor");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -2751,9 +2752,14 @@ Page({
     const state = app.getState();
     const existing = getUserWardrobeItems(state);
     const parsed = parseOrderTextToDrafts(rawText, existing);
+    const enrichedDrafts = parsed.drafts.map((draft) =>
+      Object.assign({}, draft, {
+        purchaseAdvice: evaluatePurchaseCandidate(draft, existing)
+      })
+    );
     this.setData({
       orderImportText: rawText,
-      orderImportDrafts: parsed.drafts,
+      orderImportDrafts: enrichedDrafts,
       orderImportSkipped: parsed.skippedCount
     });
   },

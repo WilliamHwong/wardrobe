@@ -1183,3 +1183,15 @@
   font-size: 22rpx;
   line-height: 1.5;
 }
+
+.order-preview-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-preview-advice {
+  margin-top: 4rpx;
+  color: var(--text-secondary, #8e7b73);
+  font-size: 20rpx;
+  line-height: 1.35;
+}
