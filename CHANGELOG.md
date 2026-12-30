@@ -2,7 +2,9 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.7.0] - 2026-12-31
+
+汇总 **Wave 16 – Wave 20** 五大里程碑重磅更新：10×10 胶囊穿搭挑战、60/30/10 黄金配色矩阵、难搭「孤岛单品」拯救、身形比例建议、14 天重复疲劳检测、场合着装礼仪、面料叠穿舒适度、廓形比例平衡、鞋包配饰呼应与出门 10 秒快检清单（全仓离线回归测试增至 **140 套**，14 套 WCAG AA 皮肤全量零裸色值门禁通过）。
 
 ### Added
 - **鞋履与包袋配饰呼应引擎**（`utils/shoe-bag-matcher` + `pages/home`）：结合当前穿搭色系、场合正式度与雨雪防护从个人衣橱优选鞋履与包袋呼应方案，接入首页搭配卡片。
@@ -149,6 +151,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.7.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.7.0
 [v1.6.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.6.0
 [v1.5.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.5.0
 [v1.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.4.0
