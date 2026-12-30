@@ -110,7 +110,7 @@ flowchart LR
 5. （可选）如需使用未登录态的示例展示图，可将默认图上传至你的云存储，并更新 [miniprogram/utils/data.js](./miniprogram/utils/data.js) 中的 `DEFAULT_CLOUD_IMAGE_ROOT`。
 
 #### 第 2 步：选择透明底后端模式（二选一）
-- **模式 A（对接 `wardrobe-api`）**：拉取并部署 **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)**（兼容 **`v1.4.x`**，向下兼容 `v1.0.x` – `v1.3.x`），记下 HTTPS 根地址与签名密钥 `RELAY_SIGNING_SECRET`（详见 [docs/deployment-wardrobe-api.md](./docs/deployment-wardrobe-api.md)）。
+- **模式 A（对接 `wardrobe-api`）**：拉取并部署 **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)**（兼容 **`v1.5.x`**，向下兼容 `v1.0.x` – `v1.4.x`），记下 HTTPS 根地址与签名密钥 `RELAY_SIGNING_SECRET`（详见 [docs/deployment-wardrobe-api.md](./docs/deployment-wardrobe-api.md)）。
 - **模式 B（免服务器阿里云直连）**：无需部署任何后端，直接按 [docs/deployment-aliyun-serverless.md](./docs/deployment-aliyun-serverless.md) 在 `aiGateway` 配置 `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope` 与阿里云异步图生图环境变量。
 
 #### 第 3 步：上传并部署全部 11 个云函数
@@ -185,7 +185,7 @@ flowchart LR
 ```bash
 npm run setup        # 安装测试所需的云函数依赖
 npm run setup:wizard # 交互式向导：快速生成本地 cloudbaserc.json / 皮肤配置与环境变量清单
-npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 14 皮肤 WCAG/WXSS 门禁 + 冒烟检查 + 107 套离线回归测试
+npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 14 皮肤 WCAG/WXSS 门禁 + 冒烟检查 + 110 套离线回归测试
 npm run test:coverage # 运行 Node 内置 V8 测试覆盖率报告
 ```
 
@@ -261,7 +261,7 @@ npm run theme:check          # verify tokens & WCAG AA contrast
 
 Switch via `WARDROBE_TRANSPARENT_PROVIDER` in `aiGateway`:
 
-- **Mode A — Companion `wardrobe-api` (`fastapi`, default)**: Pairs with **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.4.x`, backward-compatible with `v1.0.x` – `v1.3.x`) for dedicated background task queues, rate limits, quotas, zero-downtime key rotation, SSRF/abuse hardening, multi-channel vision fallback, and HMAC-signed relay authentication.
+- **Mode A — Companion `wardrobe-api` (`fastapi`, default)**: Pairs with **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.5.x`, backward-compatible with `v1.0.x` – `v1.4.x`) for dedicated background task queues, zero-cost dHash duplicate ingest checks, rate limits, quotas, zero-downtime key rotation, SSRF/abuse hardening, multi-channel vision fallback, and HMAC-signed relay authentication.
 - **Mode B — Zero-Server Aliyun Direct (`aliyun-dashscope`)**: Runs 100% inside WeChat CloudBase with **no backend server**—splits async image-to-image (`X-DashScope-Async: enable`), status polling, pure-JS border flood-fill alpha matting, and attribute parsing into `<60s` steps (see [docs/deployment-aliyun-serverless.md](./docs/deployment-aliyun-serverless.md)).
 
 ### 🚀 5-Step Quick Deployment on WeChat CloudBase
@@ -270,7 +270,7 @@ Switch via `WARDROBE_TRANSPARENT_PROVIDER` in `aiGateway`:
    - Replace `"appid": "touristappid"` in [project.config.json](./project.config.json) with your WeChat Mini Program `AppID`.
    - Enable CloudBase in WeChat DevTools and set your `envId` in [miniprogram/envList.js](./miniprogram/envList.js) (or copy `cloudbaserc.json.example` for CloudBase CLI batch deployment).
 2. **Choose Transparent Processing Mode**:
-   - Mode A: deploy **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.4.x`) and note its HTTPS origin & `RELAY_SIGNING_SECRET`.
+   - Mode A: deploy **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.5.x`) and note its HTTPS origin & `RELAY_SIGNING_SECRET`.
    - Mode B: set `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope` and configure `ALIYUN_*` env vars directly in `aiGateway`.
 3. **Deploy All 11 Cloud Functions**:
    - Upload and deploy all 11 functions under `cloudfunctions/` (`initCloudDb`, `aiGateway`, `wardrobeMatting_Worker`, `aiClothParse`, `aiMatchOutfit`, `aiWeatherRecommendationCheck`, `aiTravelPackingList`, `weatherNow`, `reverseGeocode`, `transfer`, `authLogin`).
@@ -289,7 +289,7 @@ Requires Node.js 18+.
 ```bash
 npm run setup         # install cloud-function dependencies needed by tests (pngjs, etc.)
 npm run setup:wizard  # interactive wizard to bootstrap local cloudbaserc.json & theme config
-npm run verify:all    # runs public sanitization guard + doctor + 14-skin WCAG/WXSS gate + smoke check + 107 offline test suites
+npm run verify:all    # runs public sanitization guard + doctor + 14-skin WCAG/WXSS gate + smoke check + 110 offline test suites
 npm run test:coverage # run built-in Node V8 coverage report
 ```
 

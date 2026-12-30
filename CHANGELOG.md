@@ -2,6 +2,16 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.5.0] - 2026-12-30
+
+降低衣橱冷启动录入摩擦：上线电商订单/购物清单一键批量入库、相册批量去重引擎，并在衣橱页正式接入面料洗护状态与待洗篮管理。
+
+### Added
+- **电商订单 / 购物清单一键拆单入库**（`utils/order-import` + `pages/wardrobe`）：支持从淘宝/京东/小红书粘贴多行商品标题或剪贴板一键导入，自动清洗营销词、提取价格/品类/颜色/季节/面料并智能去重，秒级批量录入当前衣橱空间。
+- **批量相册图片指纹去重引擎**（`utils/batch-ingest`）：按尺寸/字节大小/文件名生成稳定指纹，多图批量导入前自动过滤同批与已有重复图（与 `wardrobe-api v1.5.0` 的 `POST /v1/wardrobe/ingest-check` 感知哈希去重配套）。
+- **衣橱卡片洗护徽章与待洗篮开关**（`pages/wardrobe` 接入 `utils/garment-care`）：卡片直接展示「清洗中 / 待清洗 / 建议送洗」状态，单品编辑弹窗新增「清洗中（移入待洗篮）」开关并自动给出面料洗护建议（洗净取消后自动清零本轮穿着计数）。
+- 新增 3 套离线回归测试，全仓离线测试增至 **110 套**。
+
 ## [v1.4.0] - 2026-12-30
 
 全栈安全能力对齐 `wardrobe-api v1.4.0`（密钥熵值体检、路径穿越拦截、429/413 精细错误码），并正式上线多衣橱空间切换、个人中心打卡勋章与常穿榜、面料洗护状态与 7 天周穿搭引擎。
@@ -108,6 +118,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.5.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.5.0
 [v1.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.4.0
 [v1.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.3.0
 [v1.2.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.2.0
