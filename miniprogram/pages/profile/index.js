@@ -19,6 +19,7 @@ const {
 const { summarizeTasteProfile } = require("../../utils/taste-profile");
 const { buildBudgetLedger } = require("../../utils/wardrobe-budget");
 const { buildWardrobeWrapped } = require("../../utils/wardrobe-wrapped");
+const { buildFitStylingGuide } = require("../../utils/fit-profile");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -409,6 +410,7 @@ Page({
     favoriteSceneLabel: "",
     tasteSummary: summarizeTasteProfile(null),
     budgetLedger: buildBudgetLedger([]),
+    fitGuide: buildFitStylingGuide({}),
     showWrappedSheet: false,
     wrappedReport: buildWardrobeWrapped({})
   },
@@ -760,6 +762,7 @@ Page({
     const favoriteSceneLabel = PROFILE_SCENE_LABELS[sceneSummary.favoriteScene] || "";
     const tasteSummary = summarizeTasteProfile(authState.isLoggedIn ? state.tasteProfile : null);
     const budgetLedger = buildBudgetLedger(userWardrobeItems);
+    const fitGuide = buildFitStylingGuide(authState.isLoggedIn ? userProfile : {});
 
     this.setData({
       stats,
@@ -768,6 +771,7 @@ Page({
       favoriteSceneLabel,
       tasteSummary,
       budgetLedger,
+      fitGuide,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

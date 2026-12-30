@@ -65,6 +65,13 @@
       </view>
       <view class="profile-taste-copy">{{budgetLedger.summaryText}}</view>
     </view>
+    <view wx:if="{{fitGuide && fitGuide.ready}}" class="profile-budget-box profile-fit-box">
+      <view class="profile-taste-head">
+        <text class="profile-taste-title">身形版型穿搭贴士</text>
+        <text class="profile-taste-level">{{fitGuide.silhouetteTag}}</text>
+      </view>
+      <view class="profile-taste-copy">{{fitGuide.tips[0]}}</view>
+    </view>
     <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
       <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
       <view class="profile-top-worn-list">
