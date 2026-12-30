@@ -113,6 +113,7 @@
     </view>
   </view>
 
+  <button class="secondary-btn profile-action-btn" bindtap="onOpenWrappedTap">生成我的穿搭战报</button>
   <button class="secondary-btn profile-action-btn" bindtap="onExportWardrobeTap">衣橱备份与恢复</button>
   <button class="secondary-btn profile-action-btn" bindtap="onOpenDiagnosticsTap">系统与存储自检</button>
   <button class="secondary-btn profile-action-btn" open-type="feedback">问题反馈</button>
@@ -242,6 +243,42 @@
           {{envCheckPending ? '检测中...' : '实测云端环境'}}
         </button>
         <button class="primary-btn login-action" bindtap="onCloseDiagnosticsSheet">关闭</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showWrappedSheet}}" class="login-mask" bindtap="onCloseWrappedSheet">
+    <view class="login-sheet wrapped-sheet" catchtap="onDiagnosticsPanelTap">
+      <view class="wrapped-kicker">{{wrappedReport.periodLabel}}</view>
+      <view class="wrapped-persona">{{wrappedReport.persona.title}}</view>
+      <view class="wrapped-tagline">{{wrappedReport.persona.tagline}}</view>
+      <view class="wrapped-kpi-grid">
+        <view class="wrapped-kpi-cell">
+          <view class="wrapped-kpi-val">{{wrappedReport.itemCount}}</view>
+          <view class="wrapped-kpi-lbl">在库单品</view>
+        </view>
+        <view class="wrapped-kpi-cell">
+          <view class="wrapped-kpi-val">{{wrappedReport.totalRecords}}</view>
+          <view class="wrapped-kpi-lbl">累计打卡</view>
+        </view>
+        <view class="wrapped-kpi-cell">
+          <view class="wrapped-kpi-val">{{wrappedReport.netSpendText}}</view>
+          <view class="wrapped-kpi-lbl">衣橱净投入</view>
+        </view>
+        <view class="wrapped-kpi-cell">
+          <view class="wrapped-kpi-val">{{wrappedReport.avgCpwText}}</view>
+          <view class="wrapped-kpi-lbl">均次成本</view>
+        </view>
+      </view>
+      <view wx:if="{{wrappedReport.mvpItem}}" class="wrapped-highlight">
+        本命战袍：{{wrappedReport.mvpItem.title}}（穿 {{wrappedReport.mvpItem.wearCount}} 次）
+      </view>
+      <view wx:if="{{wrappedReport.bestValueItem}}" class="wrapped-highlight">
+        省钱冠军：{{wrappedReport.bestValueItem.title}}（{{wrappedReport.bestValueItem.cpwText}}）
+      </view>
+      <view class="login-actions measure-actions">
+        <button class="secondary-btn login-action" bindtap="onCopyWrappedTap">复制分享文案</button>
+        <button class="primary-btn login-action" bindtap="onCloseWrappedSheet">关闭</button>
       </view>
     </view>
   </view>

@@ -77,6 +77,8 @@ const tests = [
   "tools/localdebug/test-purchase-advisor.js",
   "tools/localdebug/test-community-ranker.js",
   "tools/localdebug/test-wave14-ui-wiring.js",
+  "tools/localdebug/test-wardrobe-wrapped.js",
+  "tools/localdebug/test-wave15-ui-wiring.js",
   "tools/localdebug/test-storage-quota.js",
   "tools/localdebug/test-ai-cloth-parse.js",
   "tools/localdebug/test-ai-match-outfit.js",

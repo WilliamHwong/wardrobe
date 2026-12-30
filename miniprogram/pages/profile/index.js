@@ -18,6 +18,7 @@ const {
 } = require("../../utils/profile-streak");
 const { summarizeTasteProfile } = require("../../utils/taste-profile");
 const { buildBudgetLedger } = require("../../utils/wardrobe-budget");
+const { buildWardrobeWrapped } = require("../../utils/wardrobe-wrapped");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -407,7 +408,9 @@ Page({
     topWornItems: [],
     favoriteSceneLabel: "",
     tasteSummary: summarizeTasteProfile(null),
-    budgetLedger: buildBudgetLedger([])
+    budgetLedger: buildBudgetLedger([]),
+    showWrappedSheet: false,
+    wrappedReport: buildWardrobeWrapped({})
   },
 
   onShow() {
@@ -547,6 +550,40 @@ Page({
   },
 
   onDiagnosticsPanelTap() {},
+
+  onOpenWrappedTap() {
+    const state = app.getState ? app.getState() : {};
+    const authState = (state && state.auth) || defaultState.auth;
+    const filteredItems = authState.isLoggedIn
+      ? (Array.isArray(state.wardrobeItems) ? state.wardrobeItems : []).filter(
+          (item) => item && !DEMO_WARDROBE_ITEM_IDS[item.id]
+        )
+      : [];
+    const wrappedReport = buildWardrobeWrapped({
+      wardrobeItems: filteredItems,
+      outfitRecords: authState.isLoggedIn ? state.outfitRecords : [],
+      tasteProfile: authState.isLoggedIn ? state.tasteProfile : null
+    });
+    this.setData({
+      wrappedReport,
+      showWrappedSheet: true
+    });
+  },
+
+  onCloseWrappedSheet() {
+    this.setData({ showWrappedSheet: false });
+  },
+
+  onCopyWrappedTap() {
+    const text = String((this.data.wrappedReport && this.data.wrappedReport.shareText) || "").trim();
+    if (!text) return;
+    wx.setClipboardData({
+      data: text,
+      success: () => {
+        wx.showToast({ title: "战报分享文案已复制", icon: "none" });
+      }
+    });
+  },
 
   onSelectTheme(event) {
     const nextId = event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.themeId;
