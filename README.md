@@ -31,9 +31,9 @@
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="./docs/screenshots/home.png" width="160" alt="今日穿搭" /> | <img src="./docs/screenshots/wardrobe.png" width="160" alt="我的衣橱" /> | <img src="./docs/screenshots/travel.png" width="160" alt="旅行规划" /> | <img src="./docs/screenshots/inspiration.png" width="160" alt="穿搭灵感" /> | <img src="./docs/screenshots/profile.png" width="160" alt="个人中心" /> |
 
-### 🎨 10 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
+### 🎨 14 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
 
-内置 10 套通过 WCAG AA 对比度单测验证的完整视觉皮肤令牌（位于 `miniprogram/themes/`，自定义指南见 [docs/skin-authoring.md](./docs/skin-authoring.md)）：
+内置 14 套通过 WCAG AA 对比度单测验证的完整视觉皮肤令牌（位于 `miniprogram/themes/`，自定义指南见 [docs/skin-authoring.md](./docs/skin-authoring.md)）：
 
 | 皮肤 ID | 名称 | 风格描述 |
 | :--- | :--- | :--- |
@@ -47,6 +47,10 @@
 | `mono` | **极简黑白** | 高对比纯白 + 炭墨黑 |
 | `slate` | **莫兰迪蓝灰** | 北欧冷调雾霾蓝灰 + 石墨深灰 |
 | `matcha` | **抹茶拿铁** | 日式淡抹茶绿 + 烘焙焙茶深棕 |
+| `linen` | **无印亚麻** | 原色亚麻米 + 温和胡桃木 |
+| `midnight` | **深海午夜**（Dark Mode） | 午夜深海蓝 + 冰川冷银 |
+| `burgundy` | **复古酒红** | 波尔多酒红 + 奶油象牙粉 |
+| `terracotta` | **赤陶美拉德** | 暖烘赤陶橘棕 + 浓缩可可 |
 
 - **部署期 1 条命令切换默认皮肤**（也支持 `--lock` 锁定皮肤隐藏运行时切换）：
   ```bash
@@ -170,7 +174,7 @@ flowchart LR
 
 | wardrobe（本仓库） | wardrobe-api | 接口契约 |
 |---|---|---|
-| `v1.2.x` | `v1.2.x`（模式 A 可选；模式 B 无需部署；向下兼容 `v1.0.x` – `v1.1.x`） | `POST/GET /v1/wardrobe/transparent-tasks`、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`、`GET /health/ready`、`GET /health/metrics?format=prometheus`，HMAC 短时令牌（`RELAY_SIGNING_SECRET`） |
+| `v1.3.x` | `v1.3.x`（模式 A 可选；模式 B 无需部署；向下兼容 `v1.0.x` – `v1.2.x`） | `POST/GET /v1/wardrobe/transparent-tasks`、`GET .../download`（支持 `ETag`/`304`）、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`、`GET /health/ready`、`GET /health/metrics?format=prometheus` |
 
 更多文档：[阿里云无服务器部署](./docs/deployment-aliyun-serverless.md) · [wardrobe-api 部署](./docs/deployment-wardrobe-api.md) · [CloudBase CLI 批量部署](./docs/cloudbase-cli-deploy.md) · [上线前检查清单](./docs/deployment-checklist.md) · [自定义皮肤指南](./docs/skin-authoring.md) · [自动化 UAT 指南](./docs/uat-guide.md) · [错误码排障](./docs/error-codes.md) · [隐私与合规](./docs/privacy-and-compliance.md) · [升级至 v1.0.0](./docs/upgrade-v1.md)
 
@@ -181,7 +185,7 @@ flowchart LR
 ```bash
 npm run setup        # 安装测试所需的云函数依赖
 npm run setup:wizard # 交互式向导：快速生成本地 cloudbaserc.json / 皮肤配置与环境变量清单
-npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG/WXSS 门禁 + 冒烟检查 + 90 套离线回归测试
+npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 14 皮肤 WCAG/WXSS 门禁 + 冒烟检查 + 101 套离线回归测试
 npm run test:coverage # 运行 Node 内置 V8 测试覆盖率报告
 ```
 
@@ -243,9 +247,9 @@ Scan the WeChat Mini Program code below to try the live demo (**饭饭ootd**) di
 - **Travel Outfits & AI Packing Checklists**: Plan daily travel outfits against destination weather forecasts and generate smart supplemental packing checklists with one tap.
 - **Outfit Sharing Community with Built-in Moderation**: Share multi-item outfits, save community looks to a dedicated "Follow Outfit" collection without polluting your personal garment inventory, and enforce WeChat `msgSecCheck` (v2), `imgSecCheck`, owner-only deletion, and user reporting.
 
-### 🎨 10 Built-in WCAG AA Skins (1-Command Deploy Selection + Live Switching)
+### 🎨 14 Built-in WCAG AA Skins (1-Command Deploy Selection + Live Switching)
 
-Ship with 10 curated skins (`cream`, `sage`, `obsidian` Dark Mode, `sakura`, `denim`, `lavender`, `caramel`, `mono`, `slate`, `matcha`), all verified in CI for 20 CSS custom properties and `>= 4.5:1` WCAG AA contrast:
+Ship with 14 curated skins (`cream`, `sage`, `obsidian` Dark Mode, `sakura`, `denim`, `lavender`, `caramel`, `mono`, `slate`, `matcha`, `linen`, `midnight` Dark Mode, `burgundy`, `terracotta`), all verified in CI for 20 CSS custom properties and `>= 4.5:1` WCAG AA contrast:
 
 ```bash
 npm run theme:list           # list all 10 built-in skins
@@ -285,7 +289,7 @@ Requires Node.js 18+.
 ```bash
 npm run setup         # install cloud-function dependencies needed by tests (pngjs, etc.)
 npm run setup:wizard  # interactive wizard to bootstrap local cloudbaserc.json & theme config
-npm run verify:all    # runs public sanitization guard + doctor + theme WCAG/WXSS gate + smoke check + 90 offline test suites
+npm run verify:all    # runs public sanitization guard + doctor + 14-skin WCAG/WXSS gate + smoke check + 101 offline test suites
 npm run test:coverage # run built-in Node V8 coverage report
 ```
 

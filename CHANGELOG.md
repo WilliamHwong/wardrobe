@@ -2,6 +2,17 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.3.0] - 2026-12-30
+
+兑现 [Roadmap #3](https://github.com/hwl931674931/wardrobe/issues/3) 核心高票需求：穿搭月历视图、智能补衣建议、14 套 WCAG AA 皮肤、OOTD 杂志海报引擎与核心页面纯逻辑抽离。
+
+### Added
+- **穿搭月历视图**（`utils/calendar-grid` + `pages/profile-records`）：穿搭记录页新增「列表 / 月历」双视图切换，支持周一至周日 7 列月历网格、打卡圆点标记、按月前后翻页及点击单日筛选当日穿搭。
+- **智能缺衣购买建议引擎**（`utils/wardrobe-gap` + `pages/wardrobe`）：基于胶囊衣橱品类占比、四季覆盖度与中性/提亮色均衡度输出 0～100 胶囊均衡分与 Top 3 优先补衣建议卡片，已直接接入衣橱诊断面板。
+- **14 套内置 WCAG AA 皮肤（新增 4 套）**：新增 `linen`（无印亚麻）、`midnight`（深海午夜 · 第二款暗夜模式）、`burgundy`（复古酒红）与 `terracotta`（赤陶美拉德），全皮肤强制通过 20 项 CSS Token、≥ 4.5:1 对比度与 11 个 WXSS 零裸色值门禁。
+- **OOTD 杂志风海报布局与 Canvas 2D 渲染器**（`utils/poster-layout` + `utils/poster-renderer`）：支持跟随全部 14 套皮肤配色的 750×1200 杂志风 OOTD 分享海报排版与纯逻辑 Canvas 渲染。
+- **核心页面纯逻辑模块与多衣橱基础**：抽离 `home-canvas-state`、`home-weather-presenter`、`travel-day-helper`、`profile-streak`（打卡勋章进阶与常穿榜）与 `multi-wardrobe`（家庭多衣橱空间管理基础），全仓离线回归测试增至 **101 套**，真模拟点击 UAT 增至 **17 项**。
+
 ## [v1.2.0] - 2026-12-27
 
 全栈成熟度、多皮肤一致性、架构解耦与自动化工程门禁全面升级。
@@ -82,6 +93,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.3.0
 [v1.2.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.2.0
 [v1.1.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.1.0
 [v1.0.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.0.0
