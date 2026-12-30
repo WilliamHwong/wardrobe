@@ -29,6 +29,12 @@ const {
 } = require("../../utils/wardrobe-batch");
 const { analyzeWardrobeGaps } = require("../../utils/wardrobe-gap");
 const {
+  DEFAULT_SPACE_ID,
+  normalizeSpaces,
+  addWardrobeSpace,
+  filterItemsBySpace
+} = require("../../utils/multi-wardrobe");
+const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
   ONE_PIECE_DRESS_KEYWORDS,
@@ -1368,6 +1374,8 @@ Page({
   data: {
     categories: buildCategoryList([]),
     editorCategories: wardrobeCategories,
+    wardrobeSpaces: normalizeSpaces([]),
+    activeSpaceId: DEFAULT_SPACE_ID,
     currentCategory: "all",
     statusTags: buildStatusList([], {}, ""),
     colorPalettes: COLOR_PALETTE_GROUPS,
@@ -1554,7 +1562,14 @@ Page({
     const state = app.getState();
     const authState = state.auth || {};
     const isLoggedIn = !!authState.isLoggedIn;
-    const wardrobeItems = getWardrobeItems(state);
+    const wardrobeSpaces = normalizeSpaces(state.wardrobeSpaces);
+    const activeSpaceId = wardrobeSpaces.some((space) => space.id === this.data.activeSpaceId)
+      ? this.data.activeSpaceId
+      : DEFAULT_SPACE_ID;
+    const allWardrobeItems = getWardrobeItems(state);
+    const wardrobeItems = isLoggedIn
+      ? filterItemsBySpace(allWardrobeItems, activeSpaceId)
+      : allWardrobeItems;
     const favoriteMap = toFavoriteMap(state.favorites || []);
     const categories = buildCategoryList(wardrobeItems);
     const savedCategory = state.wardrobeCategory || "all";
@@ -1605,6 +1620,8 @@ Page({
 
     this.setData({
       initialLoading: false,
+      wardrobeSpaces,
+      activeSpaceId,
       categories,
       editorCategories: wardrobeCategories,
       currentCategory: nextCategory,
@@ -2655,6 +2672,45 @@ Page({
       activeColorPalette: this.data.activeColorPalette === palette ? "all" : palette
     });
     this.syncPage();
+  },
+
+  onSpaceTap(event) {
+    const nextId = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.spaceId) || DEFAULT_SPACE_ID);
+    if (nextId === this.data.activeSpaceId) return;
+    this.setData({ activeSpaceId: nextId, currentCategory: "all" });
+    this.syncPage();
+  },
+
+  async onAddSpaceTap() {
+    if (!(await app.requireLoginAction())) return;
+    wx.showModal({
+      title: "新建衣橱空间",
+      editable: true,
+      placeholderText: "如：伴侣衣橱、换季收纳",
+      confirmText: "创建",
+      success: async (res) => {
+        if (!res || !res.confirm) return;
+        const state = app.getState();
+        const result = addWardrobeSpace(state.wardrobeSpaces, res.content);
+        if (!result.ok) {
+          const msgMap = {
+            SPACE_NAME_REQUIRED: "请输入空间名称",
+            SPACE_LIMIT_REACHED: "最多支持创建 5 个衣橱空间",
+            SPACE_NAME_DUPLICATE: "该空间名称已存在"
+          };
+          wx.showToast({ title: msgMap[result.error] || "创建失败", icon: "none" });
+          return;
+        }
+        await app.updateState({ wardrobeSpaces: result.spaces }, { sync: false });
+        this.setData({
+          wardrobeSpaces: result.spaces,
+          activeSpaceId: result.space.id,
+          currentCategory: "all"
+        });
+        this.syncPage();
+        wx.showToast({ title: `已创建「${result.space.name}」`, icon: "none" });
+      }
+    });
   },
 
   onWardrobeImageError(event) {

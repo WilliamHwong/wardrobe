@@ -5,6 +5,26 @@
       <text class="wardrobe-greeting-title">打理你的衣物单品</text>
     </view>
     <view class="wardrobe-greeting-copy">随时查看衣物穿着频率，解锁专属搭配灵感</view>
+    <scroll-view wx:if="{{isLoggedIn}}" scroll-x class="space-scroll" show-scrollbar="{{false}}">
+      <view class="space-strip">
+        <view
+          wx:for="{{wardrobeSpaces}}"
+          wx:key="id"
+          class="space-pill {{activeSpaceId === item.id ? 'space-pill-active' : ''}}"
+          data-space-id="{{item.id}}"
+          bindtap="onSpaceTap"
+        >
+          {{item.name}}
+        </view>
+        <view
+          wx:if="{{wardrobeSpaces.length < 5}}"
+          class="space-pill space-pill-add"
+          bindtap="onAddSpaceTap"
+        >
+          + 空间
+        </view>
+      </view>
+    </scroll-view>
   </view>
 
   <view class="section soft-card wardrobe-spotlight">

@@ -1017,3 +1017,38 @@
   font-size: 22rpx;
   line-height: 1.5;
 }
+
+.space-scroll {
+  margin-top: 18rpx;
+  white-space: nowrap;
+}
+
+.space-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.space-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-secondary, #8e7b73);
+  border: 1rpx solid var(--border-color, #eae0d8);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.space-pill-active {
+  background: var(--accent, #74575b);
+  color: var(--accent-text, #ffffff);
+  border-color: var(--accent, #74575b);
+}
+
+.space-pill-add {
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  border-style: dashed;
+}
