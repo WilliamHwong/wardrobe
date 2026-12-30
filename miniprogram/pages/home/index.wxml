@@ -198,6 +198,7 @@
     </view>
     <view class="hero-actions">
       <view class="primary-btn {{heroActionDisabled || outfitSavePending ? 'primary-btn-disabled' : ''}}" bindtap="onPrimaryTap">{{heroActionText}}</view>
+      <view class="secondary-btn hero-poster-btn" bindtap="onGeneratePosterTap">生成海报</view>
     </view>
   </view>
 
@@ -287,6 +288,22 @@
       <view class="outfit-picker-actions">
         <view class="secondary-btn" bindtap="onClearWardrobePickerSelection">{{wardrobePickerSecondaryText}}</view>
         <view class="primary-btn" bindtap="onConfirmWardrobePicker">{{wardrobePickerPrimaryText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <canvas type="2d" id="ootdPosterCanvas" class="ootd-poster-canvas"></canvas>
+
+  <view wx:if="{{showPosterSheet}}" class="outfit-picker-mask" catchtap="onClosePosterSheet">
+    <view class="poster-preview-panel" catchtap="noop">
+      <view class="poster-preview-head">
+        <text class="poster-preview-title">今日 OOTD 杂志海报</text>
+        <text class="poster-preview-close" bindtap="onClosePosterSheet">关闭</text>
+      </view>
+      <image wx:if="{{posterImagePath}}" class="poster-preview-image" src="{{posterImagePath}}" mode="widthFix"></image>
+      <view class="poster-preview-actions">
+        <view class="secondary-btn" bindtap="onClosePosterSheet">返回</view>
+        <view class="primary-btn" bindtap="onSavePosterTap">保存到相册</view>
       </view>
     </view>
   </view>

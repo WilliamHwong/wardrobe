@@ -12,6 +12,10 @@ const { buildOutfitShareCard } = require("../../utils/share-card");
 const { getWeatherIconSvg, formatWeatherTemperature: formatWeatherTemperatureBase } = require("../../utils/weather-icons");
 const { getHeroSlotZIndex, buildHeroSlotStyle, buildHeroBadgeStyle } = require("../../utils/hero-style");
 const { buildOutfitScoreBadge } = require("../../utils/outfit-badge");
+const { recordTasteFeedback } = require("../../utils/taste-profile");
+const { buildOotdPosterSpec } = require("../../utils/poster-layout");
+const { renderOotdPosterToContext } = require("../../utils/poster-renderer");
+const { getActiveTheme } = require("../../utils/theme");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -1563,6 +1567,8 @@ Page({
     heroActionDisabled: false,
     heroSelectedLook: homeScenes.commute.lookName,
     outfitScoreBadge: { visible: false, score: 0, colorLabel: "", text: "" },
+    showPosterSheet: false,
+    posterImagePath: "",
     showHeroTopSlot: false,
     heroTopSlot: buildHeroSlotViewSafe("top", null),
     heroBottomSlot: buildHeroSlotViewSafe("bottom", null),
@@ -3628,17 +3634,27 @@ async onSceneTap(event) {
     }
 
     const slotKey = this.data.wardrobePickerSlot === "bottom" ? "bottomId" : "topId";
+    const baseItemId = String(this.data.wardrobePickerBaseItemId || "").trim();
     const normalizedSelectedId =
-      selectedId === String(this.data.wardrobePickerBaseItemId || "").trim() ? "" : selectedId;
+      selectedId === baseItemId ? "" : selectedId;
 
     await app.updateState((state) => {
       const selectionMap = Object.assign({}, getHomeManualSelectionMap(state));
       selectionMap[sceneId] = buildTodayHomeManualSelection(Object.assign({}, getHomeManualSelection(state, sceneId), {
         [slotKey]: normalizedSelectedId
       }));
-      return {
-        homeManualOutfitSelection: selectionMap
-      };
+      const wardrobeMap = buildWardrobeMap(getUserWardrobeItems(state));
+      const nextTasteProfile = normalizedSelectedId
+        ? recordTasteFeedback(state.tasteProfile, "slot_replace", {
+            replacedItem: wardrobeMap[baseItemId] || null,
+            chosenItem: wardrobeMap[normalizedSelectedId] || null,
+            sceneId
+          })
+        : state.tasteProfile;
+      return Object.assign(
+        { homeManualOutfitSelection: selectionMap },
+        nextTasteProfile ? { tasteProfile: nextTasteProfile } : {}
+      );
     });
 
     const nextSlot = this._pendingHeroPickerNextSlot;
@@ -3768,12 +3784,20 @@ async onSceneTap(event) {
           })
         : currentWardrobeItems;
 
+      const wornItems = currentWardrobeItems.filter((item) => item && wornItemIdMap[item.id]);
+      const nextTasteProfile = recordTasteFeedback(currentState.tasteProfile, "wear_confirm", {
+        items: wornItems,
+        sceneId,
+        nowIso: wornAt
+      });
+
       return Object.assign(
         {},
         patch,
         {
           outfitRecords: appendOutfitRecord(currentState.outfitRecords, outfitRecord),
-          homeManualOutfitSelection: selectionMap
+          homeManualOutfitSelection: selectionMap,
+          tasteProfile: nextTasteProfile
         },
         wearUpdated ? { wardrobeItems: nextWardrobeItems } : {}
       );
@@ -3827,6 +3851,120 @@ async onSceneTap(event) {
 
     wx.switchTab({
       url: "/pages/inspiration/index"
+    });
+  },
+
+  onClosePosterSheet() {
+    this.setData({ showPosterSheet: false });
+  },
+
+  onGeneratePosterTap() {
+    const slotItems = [];
+    if (this.data.showHeroTopSlot && this.data.heroTopSlot && !this.data.heroTopSlot.empty) {
+      slotItems.push({
+        id: this.data.heroTopSlot.itemId || "top",
+        title: this.data.heroTopSlot.title || "上衣单品",
+        image: this.data.heroTopSlot.image || ""
+      });
+    }
+    if (this.data.showHeroBottomSlot && this.data.heroBottomSlot && !this.data.heroBottomSlot.empty) {
+      slotItems.push({
+        id: this.data.heroBottomSlot.itemId || "bottom",
+        title: this.data.heroBottomSlot.title || "下装单品",
+        image: this.data.heroBottomSlot.image || ""
+      });
+    }
+    (Array.isArray(this.data.heroExtraSlots) ? this.data.heroExtraSlots : []).forEach((slot) => {
+      if (slot && slot.image) {
+        slotItems.push({
+          id: slot.itemId || slot.dragKey || "extra",
+          title: slot.categoryLabel || "搭配单品",
+          image: slot.image
+        });
+      }
+    });
+
+    const activeTheme = getActiveTheme();
+    const currentScene = this.data.currentScene || homeScenes[this.data.selectedScene] || homeScenes.commute;
+    const badge = this.data.outfitScoreBadge || {};
+    const spec = buildOotdPosterSpec({
+      themeId: activeTheme && activeTheme.id,
+      dateLabel: getTodayString(),
+      lookName: this.data.heroSelectedLook || (currentScene && currentScene.lookName) || "今日穿搭",
+      sceneLabel: (currentScene && currentScene.label) || "日常通勤",
+      city: this.data.weatherCity,
+      weatherText: this.data.weatherTitle,
+      tempText: this.data.weatherTemp,
+      items: slotItems,
+      scoreText: badge.visible ? badge.text : ""
+    });
+
+    wx.showLoading({ title: "海报生成中..." });
+    const query = wx.createSelectorQuery().in(this);
+    query.select("#ootdPosterCanvas").fields({ node: true, size: true }).exec((res) => {
+      const node = res && res[0] && res[0].node;
+      if (!node) {
+        wx.hideLoading();
+        wx.showToast({ title: "当前环境不支持海报画布", icon: "none" });
+        return;
+      }
+      node.width = spec.width;
+      node.height = spec.height;
+      const ctx = node.getContext("2d");
+
+      const loadImage = (src) => new Promise((resolve) => {
+        if (!src || typeof node.createImage !== "function") {
+          resolve(null);
+          return;
+        }
+        const img = node.createImage();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+      Promise.all((spec.items || []).map((item) => loadImage(item.image).then((img) => [item.id, img])))
+        .then((pairs) => {
+          const imageMap = {};
+          pairs.forEach(([id, img]) => {
+            if (img) imageMap[id] = img;
+          });
+          renderOotdPosterToContext(ctx, spec, imageMap);
+          wx.canvasToTempFilePath({
+            canvas: node,
+            fileType: "png",
+            success: (out) => {
+              wx.hideLoading();
+              this.setData({
+                posterImagePath: out.tempFilePath || "",
+                showPosterSheet: true
+              });
+            },
+            fail: () => {
+              wx.hideLoading();
+              wx.showToast({ title: "海报导出失败，请稍后重试", icon: "none" });
+            }
+          });
+        })
+        .catch(() => {
+          wx.hideLoading();
+          wx.showToast({ title: "海报渲染失败", icon: "none" });
+        });
+    });
+  },
+
+  onSavePosterTap() {
+    const filePath = String(this.data.posterImagePath || "").trim();
+    if (!filePath) return;
+    wx.saveImageToPhotosAlbum({
+      filePath,
+      success: () => {
+        wx.showToast({ title: "海报已保存到相册", icon: "none" });
+        this.setData({ showPosterSheet: false });
+      },
+      fail: () => {
+        wx.showToast({ title: "请授权相册权限后重试", icon: "none" });
+      }
     });
   }
 });

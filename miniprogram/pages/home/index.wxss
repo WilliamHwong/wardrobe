@@ -623,3 +623,60 @@
   font-size: 22rpx;
   font-weight: 600;
 }
+
+.hero-poster-btn {
+  margin-top: 16rpx;
+}
+
+.ootd-poster-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 750px;
+  height: 1200px;
+  pointer-events: none;
+}
+
+.poster-preview-panel {
+  width: 86vw;
+  max-width: 620rpx;
+  padding: 28rpx;
+  border-radius: 32rpx;
+  background: var(--bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.poster-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.poster-preview-title {
+  color: var(--text-primary, #57453c);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.poster-preview-close {
+  color: var(--text-secondary, #968379);
+  font-size: 24rpx;
+}
+
+.poster-preview-image {
+  width: 100%;
+  border-radius: 20rpx;
+  border: 1rpx solid var(--border-color, #eae0d8);
+}
+
+.poster-preview-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 20rpx;
+}
+
+.poster-preview-actions .secondary-btn,
+.poster-preview-actions .primary-btn {
+  flex: 1;
+}
