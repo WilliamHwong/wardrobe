@@ -16,6 +16,7 @@ const {
   rankTopWornItems,
   summarizeScenePreferences
 } = require("../../utils/profile-streak");
+const { summarizeTasteProfile } = require("../../utils/taste-profile");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -403,7 +404,8 @@ Page({
     envCheckReport: null,
     checkinTier: resolveCheckinTier(0),
     topWornItems: [],
-    favoriteSceneLabel: ""
+    favoriteSceneLabel: "",
+    tasteSummary: summarizeTasteProfile(null)
   },
 
   onShow() {
@@ -717,12 +719,14 @@ Page({
     const topWornItems = rankTopWornItems(userWardrobeItems, 3);
     const sceneSummary = summarizeScenePreferences(authState.isLoggedIn ? state.outfitRecords : []);
     const favoriteSceneLabel = PROFILE_SCENE_LABELS[sceneSummary.favoriteScene] || "";
+    const tasteSummary = summarizeTasteProfile(authState.isLoggedIn ? state.tasteProfile : null);
 
     this.setData({
       stats,
       checkinTier,
       topWornItems,
       favoriteSceneLabel,
+      tasteSummary,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

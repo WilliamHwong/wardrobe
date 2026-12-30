@@ -51,6 +51,13 @@
       </view>
     </view>
     <view wx:if="{{favoriteSceneLabel}}" class="profile-streak-scene">最常穿搭场景：{{favoriteSceneLabel}}</view>
+    <view wx:if="{{tasteSummary}}" class="profile-taste-box">
+      <view class="profile-taste-head">
+        <text class="profile-taste-title">个人审美画像</text>
+        <text class="profile-taste-level">{{tasteSummary.levelLabel}}</text>
+      </view>
+      <view class="profile-taste-copy">{{tasteSummary.summaryText}}</view>
+    </view>
     <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
       <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
       <view class="profile-top-worn-list">
