@@ -445,3 +445,89 @@
 .diagnostics-row-cloud {
   border-left: 6rpx solid var(--accent, #74575b);
 }
+
+.profile-streak-card {
+  padding: 24rpx 26rpx;
+}
+
+.profile-streak-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.profile-streak-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: var(--accent, #74575b);
+  color: var(--accent-text, #ffffff);
+  font-size: 22rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-streak-meta {
+  color: var(--text-secondary, #8d817b);
+  font-size: 22rpx;
+  text-align: right;
+}
+
+.profile-streak-scene {
+  margin-top: 12rpx;
+  color: var(--text-primary, #57453c);
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.profile-top-worn {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-color, #eadfd8);
+}
+
+.profile-top-worn-title {
+  color: var(--text-secondary, #8d817b);
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.profile-top-worn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.profile-top-worn-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 14rpx;
+  background: var(--bg-card-soft, #f4ece6);
+}
+
+.profile-top-worn-rank {
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  font-weight: 700;
+  width: 44rpx;
+  flex-shrink: 0;
+}
+
+.profile-top-worn-name {
+  flex: 1;
+  color: var(--text-primary, #57453c);
+  font-size: 24rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-top-worn-count {
+  color: var(--text-secondary, #8d817b);
+  font-size: 22rpx;
+  flex-shrink: 0;
+}

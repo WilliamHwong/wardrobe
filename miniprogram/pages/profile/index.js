@@ -11,6 +11,11 @@ const { exportWardrobeJson, exportWardrobeCsv } = require("../../utils/wardrobe-
 const { mergeImportedWardrobeAuto } = require("../../utils/wardrobe-backup-merge");
 const { buildProfileDiagnostics } = require("../../utils/profile-diagnostics");
 const { formatEnvCheckResult } = require("../../utils/env-check-summary");
+const {
+  resolveCheckinTier,
+  rankTopWornItems,
+  summarizeScenePreferences
+} = require("../../utils/profile-streak");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -25,6 +30,14 @@ const STYLE_SCENE_MAP = {
   温柔法式: "date",
   极简通勤: "commute",
   假日轻松: "vacation"
+};
+
+const PROFILE_SCENE_LABELS = {
+  commute: "通勤",
+  casual: "轻松",
+  date: "精致",
+  sport: "运动",
+  vacation: "假日"
 };
 
 const DEFAULT_NICKNAME = "微信用户";
@@ -387,7 +400,10 @@ Page({
     showDiagnosticsSheet: false,
     diagnosticsReport: { summaryBadge: "", rows: [] },
     envCheckPending: false,
-    envCheckReport: null
+    envCheckReport: null,
+    checkinTier: resolveCheckinTier(0),
+    topWornItems: [],
+    favoriteSceneLabel: ""
   },
 
   onShow() {
@@ -692,9 +708,21 @@ Page({
     const styleTag = preferences.style || userProfile.styleTag || defaultState.userProfile.styleTag;
     const profileGender = normalizeGender(userProfile.gender || defaultState.userProfile.gender);
     const stats = buildStats(state);
+    const checkinTier = resolveCheckinTier(getProfileRecordCount(state));
+    const userWardrobeItems = authState.isLoggedIn
+      ? (Array.isArray(state.wardrobeItems) ? state.wardrobeItems : []).filter(
+          (item) => item && !DEMO_WARDROBE_ITEM_IDS[item.id]
+        )
+      : [];
+    const topWornItems = rankTopWornItems(userWardrobeItems, 3);
+    const sceneSummary = summarizeScenePreferences(authState.isLoggedIn ? state.outfitRecords : []);
+    const favoriteSceneLabel = PROFILE_SCENE_LABELS[sceneSummary.favoriteScene] || "";
 
     this.setData({
       stats,
+      checkinTier,
+      topWornItems,
+      favoriteSceneLabel,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

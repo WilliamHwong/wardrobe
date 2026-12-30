@@ -41,6 +41,28 @@
     </view>
   </view>
 
+  <view wx:if="{{isLoggedIn}}" class="section soft-card profile-streak-card">
+    <view class="profile-streak-head">
+      <view class="profile-streak-badge">{{checkinTier.title}}</view>
+      <view class="profile-streak-meta">
+        <text>已打卡 {{checkinTier.totalRecords}} 次</text>
+        <text wx:if="{{checkinTier.remainingToNext > 0}}"> · 再打卡 {{checkinTier.remainingToNext}} 次升级</text>
+        <text wx:else> · 最高勋章</text>
+      </view>
+    </view>
+    <view wx:if="{{favoriteSceneLabel}}" class="profile-streak-scene">最常穿搭场景：{{favoriteSceneLabel}}</view>
+    <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
+      <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
+      <view class="profile-top-worn-list">
+        <view wx:for="{{topWornItems}}" wx:key="id" class="profile-top-worn-item">
+          <text class="profile-top-worn-rank">#{{index + 1}}</text>
+          <text class="profile-top-worn-name">{{item.title}}</text>
+          <text class="profile-top-worn-count">穿 {{item.wearCount}} 次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <view class="section soft-card preference-panel">
     <block wx:for="{{preferences}}" wx:key="id">
       <view
