@@ -178,6 +178,14 @@
       </view>
     </view>
 
+    <view wx:if="{{capsuleSummary && capsuleSummary.itemCount > 0}}" class="section soft-card travel-capsule-banner">
+      <view class="travel-capsule-head">
+        <text class="travel-capsule-title">极简胶囊行李估算</text>
+        <text wx:if="{{capsuleSummary.savingsPct > 0}}" class="travel-capsule-pill">省空间 {{capsuleSummary.savingsPct}}%</text>
+      </view>
+      <view class="travel-capsule-copy">{{capsuleSummary.summaryText}}</view>
+    </view>
+
     <view class="primary-btn" bindtap="onGenerate">一键生成打包清单</view>
   </block>
 

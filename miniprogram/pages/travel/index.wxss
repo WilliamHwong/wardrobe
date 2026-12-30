@@ -459,3 +459,37 @@
 .outfit-picker-actions .primary-btn {
   flex: 1;
 }
+
+.travel-capsule-banner {
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.travel-capsule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.travel-capsule-title {
+  color: var(--text-primary, #57453c);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.travel-capsule-pill {
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.travel-capsule-copy {
+  margin-top: 8rpx;
+  color: var(--text-secondary, #8d817b);
+  font-size: 22rpx;
+  line-height: 1.5;
+}

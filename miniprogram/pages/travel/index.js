@@ -3,6 +3,7 @@ const cloud = require("../../utils/cloud");
 const { travelPlan, defaultState, defaultCloudImages } = require("../../utils/data");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const { buildTravelCapsule } = require("../../utils/travel-capsule");
 const { computeTripDays } = require("../../utils/travel-packer");
 const { getTodayString, addDays } = require("../../utils/date-helper");
 const {
@@ -900,13 +901,18 @@ Page({
     const baseTrip = normalizeTripSource(sortedPlans[currentTripIndex]);
     const currentDay = String(baseTrip.currentDay || state.travelDay || "1");
     const progress = buildTripProgress(baseTrip);
-    const wardrobeMap = buildWardrobeMap(getUserWardrobeItems(state));
+    const userItems = getUserWardrobeItems(state);
+    const wardrobeMap = buildWardrobeMap(userItems);
     const dayCards = baseTrip.days.map((day) =>
       applyTravelDayFallback(buildTravelDayCard(day, wardrobeMap), day)
     );
+    const capsuleSummary = buildTravelCapsule(userItems, {
+      days: Math.max(1, dayCards.length || 3)
+    });
 
     this.setData({
       hasTrip: true,
+      capsuleSummary,
       travelPlans: sortedPlans,
       tripCards: buildTripCards(sortedPlans),
       tripId: baseTrip.id || "",
