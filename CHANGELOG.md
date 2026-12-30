@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **衣橱资产与闲置回血账本**（`utils/wardrobe-budget` + `pages/profile`）：核算总投入、闲置沉没成本、已售出回血、净投入、均次 CPW 与年度预算健康度，接入个人中心资产卡片。
+- **全天温差洋葱叠穿提醒**（`utils/temp-curve` + `pages/home`）：当早晚温差 ≥ 8℃ 时在首页天气卡片自动展示洋葱叠穿建议，结合个人冷热敏感度动态调整。
 - **智能换季收纳规划**（`utils/seasonal-rotation` + `pages/wardrobe`）：自动拆分当季主力、反季待收纳与备换下季单品，附羽绒/羊毛/真丝/皮具专属防潮防虫收纳贴士并接入衣橱诊断面板。
 - **极简旅行胶囊行李估算**（`utils/travel-capsule` + `pages/travel`）：按行程天数与低温优选百搭中性单品、估算行李重量（kg）与省空间比例，接入旅行页顶部胶囊估算卡片。
 - **个人审美反馈飞轮**（`utils/taste-profile` + `pages/home` + `pages/profile`）：首页确认穿搭（+3）与手动替换单品（-1/+1.5）自动沉淀个人配色/风格偏好权重，并在个人中心实时展示「个人审美画像」与默契度。
