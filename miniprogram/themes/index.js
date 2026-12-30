@@ -8,9 +8,28 @@ const caramel = require("./caramel");
 const mono = require("./mono");
 const slate = require("./slate");
 const matcha = require("./matcha");
+const linen = require("./linen");
+const midnight = require("./midnight");
+const burgundy = require("./burgundy");
+const terracotta = require("./terracotta");
 const { DEFAULT_THEME } = require("../config/theme");
 
-const THEME_LIST = [cream, sage, obsidian, sakura, denim, lavender, caramel, mono, slate, matcha];
+const THEME_LIST = [
+  cream,
+  sage,
+  obsidian,
+  sakura,
+  denim,
+  lavender,
+  caramel,
+  mono,
+  slate,
+  matcha,
+  linen,
+  midnight,
+  burgundy,
+  terracotta
+];
 
 const THEME_MAP = THEME_LIST.reduce((acc, item) => {
   acc[item.id] = item;

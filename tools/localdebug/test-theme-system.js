@@ -12,9 +12,12 @@ const {
 } = require("../../miniprogram/themes/index");
 const themeUtil = require("../../miniprogram/utils/theme");
 
-test("all 10 skins exist with complete CSS custom property tokens", () => {
+test("all 14 skins exist with complete CSS custom property tokens", () => {
   const ids = THEME_LIST.map((t) => t.id);
-  assert.deepEqual(ids, ["cream", "sage", "obsidian", "sakura", "denim", "lavender", "caramel", "mono", "slate", "matcha"]);
+  assert.deepEqual(ids, [
+    "cream", "sage", "obsidian", "sakura", "denim", "lavender", "caramel",
+    "mono", "slate", "matcha", "linen", "midnight", "burgundy", "terracotta"
+  ]);
 
   THEME_LIST.forEach((theme) => {
     assert.ok(theme.name && theme.englishName, `${theme.id} must have bilingual names`);
@@ -39,7 +42,8 @@ test("buildThemeStyle produces valid inline CSS variable declarations", () => {
   assert.match(css, /--accent:#d7b98e/);
   assert.equal(css.split(";").length, REQUIRED_TOKENS.length);
   assert.equal(getTheme("obsidian").isDark, true);
-  assert.equal(listThemes().length, 10);
+  assert.equal(getTheme("midnight").isDark, true);
+  assert.equal(listThemes().length, 14);
 });
 
 test("runtime theme manager persists selection and updates page + tabBar", () => {

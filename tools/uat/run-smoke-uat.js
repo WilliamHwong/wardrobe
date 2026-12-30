@@ -158,7 +158,7 @@ async function main() {
     await sleep(1000);
     page = await miniProgram.currentPage();
     const swatches = await page.$$(".theme-swatch-item");
-    check("profile:10-skins", swatches.length === 10, `swatches=${swatches.length}`);
+    check("profile:14-skins", swatches.length === 14, `swatches=${swatches.length}`);
     await swatches[2].tap();
     await sleep(300);
     const pObs = await page.data();
