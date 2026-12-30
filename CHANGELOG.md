@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **智能换季收纳规划**（`utils/seasonal-rotation` + `pages/wardrobe`）：自动拆分当季主力、反季待收纳与备换下季单品，附羽绒/羊毛/真丝/皮具专属防潮防虫收纳贴士并接入衣橱诊断面板。
+- **极简旅行胶囊行李估算**（`utils/travel-capsule` + `pages/travel`）：按行程天数与低温优选百搭中性单品、估算行李重量（kg）与省空间比例，接入旅行页顶部胶囊估算卡片。
 - **个人审美反馈飞轮**（`utils/taste-profile` + `pages/home` + `pages/profile`）：首页确认穿搭（+3）与手动替换单品（-1/+1.5）自动沉淀个人配色/风格偏好权重，并在个人中心实时展示「个人审美画像」与默契度。
 - **首页 OOTD 杂志海报 Canvas 2D 一键导出**（`pages/home` 接入 `utils/poster-layout` + `utils/poster-renderer`）：支持跟随全部 14 套皮肤配色生成 750×1200 OOTD 海报并一键保存相册。
 - **穿搭记录页「周计划」7 天自动排班视图**（`pages/profile-records` 接入 `utils/weekly-planner`）：列表 / 月历 / 周计划三视图切换，支持一键换一组排班。
