@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **面料叠穿舒适度引擎**（`utils/fabric-compat` + `pages/home`）：结合天气温湿度检测羊毛/针织/化纤/真丝/牛仔叠穿的静电、闷热与勾丝起球风险，在首页搭配卡片实时提示。
+- **穿搭廓形比例平衡引擎**（`utils/silhouette-balance` + `pages/home`）：解析上装/外套与下装松紧及衣长组合（上短下长、上松下紧、全宽松腰线提醒等），在首页实时展示版型比例建议。
 - **穿搭重复疲劳与新鲜度评分**（`utils/outfit-fatigue` + `pages/profile-records`）：分析近 14 次穿搭记录计算 0～100 新鲜度分并提醒近期连穿高频单品。
 - **场合着装礼仪检查器**（`utils/dress-code` + `pages/home`）：针对通勤、面试、商务、婚礼宾客、轻户外等场景给出得体认证与避雷提示，接入首页搭配卡片。
 - **衣橱「孤岛单品」检测与拯救建议**（`utils/outfit-islands` + `pages/wardrobe`）：计算每件单品的衣橱可搭连线数，在衣橱诊断面板自动揪出难搭孤岛单品并给出基础色拯救方案。

@@ -141,7 +141,10 @@ const tests = [
   "tools/localdebug/test-ai-stage-report.js",
   "tools/localdebug/test-item-title.js",
   "tools/localdebug/test-display-sub-category.js",
-  "tools/localdebug/test-warm-budget.js"
+  "tools/localdebug/test-warm-budget.js",
+  "tools/localdebug/test-fabric-compat.js",
+  "tools/localdebug/test-silhouette-balance.js",
+  "tools/localdebug/test-wave19-ui-wiring.js"
 ];
 
 const failed = [];
