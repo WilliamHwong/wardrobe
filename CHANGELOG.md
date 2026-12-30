@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **衣橱「孤岛单品」检测与拯救建议**（`utils/outfit-islands` + `pages/wardrobe`）：计算每件单品的衣橱可搭连线数，在衣橱诊断面板自动揪出难搭孤岛单品并给出基础色拯救方案。
+- **身形比例与版型穿搭贴士**（`utils/fit-profile` + `pages/profile`）：结合个人身高/体重/性别提供正向剪裁与比例建议，接入个人中心卡片。
 - **10×10 / 7×7 / 333 胶囊穿搭挑战引擎**（`utils/capsule-challenge` + `pages/profile-records`）：自动精选百搭挑战单品池并在穿搭记录「周计划」视图顶部展示 10×10 挑战进度条。
 - **色系黄金比例 60/30/10 矩阵诊断**（`utils/color-matrix` + `pages/wardrobe`）：分析衣橱基础色、过渡色与提亮色占比并在衣橱诊断面板给出量化评分与补色建议。
 
