@@ -442,6 +442,14 @@
         </view>
       </block>
 
+      <block wx:if="{{colorMatrix && colorMatrix.classifiedCount > 0}}">
+        <view class="diagnosis-section-title">色系黄金比例 60/30/10（{{colorMatrix.balanceScore}} 分）</view>
+        <view class="rotation-card color-matrix-card">
+          <view class="rotation-summary">{{colorMatrix.summaryText}}</view>
+          <view class="rotation-tip">{{colorMatrix.advice}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
