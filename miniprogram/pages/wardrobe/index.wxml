@@ -450,6 +450,14 @@
         </view>
       </block>
 
+      <block wx:if="{{islandReport && islandReport.islands && islandReport.islands.length}}">
+        <view class="diagnosis-section-title">难搭「孤岛单品」拯救（{{islandReport.islandCount}} 件）</view>
+        <view class="rotation-card island-rescue-card">
+          <view class="rotation-summary">{{islandReport.summaryText}}</view>
+          <view wx:for="{{islandReport.islands}}" wx:key="id" class="rotation-tip">• {{item.title}}：{{item.rescueTip}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>

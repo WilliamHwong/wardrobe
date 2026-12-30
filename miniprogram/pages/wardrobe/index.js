@@ -39,6 +39,7 @@ const { evaluateGarmentCareStatus, inferCareProfile } = require("../../utils/gar
 const { buildSeasonalRotationPlan } = require("../../utils/seasonal-rotation");
 const { evaluatePurchaseCandidate } = require("../../utils/purchase-advisor");
 const { analyzeWardrobeColorMatrix } = require("../../utils/color-matrix");
+const { findWardrobeIslands } = require("../../utils/outfit-islands");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1403,6 +1404,7 @@ Page({
     gapReport: analyzeWardrobeGaps([]),
     rotationPlan: buildSeasonalRotationPlan([]),
     colorMatrix: analyzeWardrobeColorMatrix([]),
+    islandReport: findWardrobeIslands([]),
     showOrderImportSheet: false,
     orderImportText: "",
     orderImportDrafts: [],
@@ -1635,6 +1637,7 @@ Page({
     const gapReport = analyzeWardrobeGaps(wardrobeItems);
     const rotationPlan = buildSeasonalRotationPlan(wardrobeItems);
     const colorMatrix = analyzeWardrobeColorMatrix(wardrobeItems);
+    const islandReport = findWardrobeIslands(wardrobeItems);
 
     this.setData({
       initialLoading: false,
@@ -1652,6 +1655,7 @@ Page({
       gapReport,
       rotationPlan,
       colorMatrix,
+      islandReport,
       spotlightTitle: spotlight.title,
       spotlightText: spotlight.text,
       spotlightImage: getRenderableImageSource(spotlightSource, previewUrlMap),
@@ -2673,6 +2677,7 @@ Page({
       gapReport: analyzeWardrobeGaps(wardrobeItems),
       rotationPlan: buildSeasonalRotationPlan(wardrobeItems),
       colorMatrix: analyzeWardrobeColorMatrix(wardrobeItems),
+      islandReport: findWardrobeIslands(wardrobeItems),
       showDiagnosisSheet: true
     });
   },
