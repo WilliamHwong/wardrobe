@@ -444,3 +444,14 @@
 .secondary-btn::after {
   border: none;
 }
+
+.post-taste-tag {
+  display: inline-flex;
+  margin-top: 8rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 20rpx;
+  font-weight: 600;
+}

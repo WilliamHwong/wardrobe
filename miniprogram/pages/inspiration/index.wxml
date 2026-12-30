@@ -50,6 +50,7 @@
         </view>
         <view class="post-body">
           <view class="post-title">{{item.title}}</view>
+          <view wx:if="{{item.tasteMatchTag}}" class="post-taste-tag">{{item.tasteMatchTag}}</view>
           <view class="post-author">{{item.author}}</view>
           <view class="post-summary">{{item.caption}}</view>
           <view class="transfer-meta">
@@ -76,6 +77,7 @@
         </view>
         <view class="post-body">
           <view class="post-title">{{item.title}}</view>
+          <view wx:if="{{item.tasteMatchTag}}" class="post-taste-tag">{{item.tasteMatchTag}}</view>
           <view class="post-author">{{item.author}}</view>
           <view class="post-summary">{{item.caption}}</view>
           <view class="transfer-meta">

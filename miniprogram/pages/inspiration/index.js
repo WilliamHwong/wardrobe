@@ -9,6 +9,7 @@ const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require(".
 const { buildCommunityPostShareCard } = require("../../utils/share-card");
 const { sanitizePostDraft, stripControlChars } = require("../../utils/community-sanitizer");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const { rankCommunityPosts } = require("../../utils/community-ranker");
 const {
   buildFavoriteMap,
   mergeFavoriteIds,
@@ -309,7 +310,7 @@ Page({
     const localTab = authState.isLoggedIn ? currentTab : currentTab === "trending" ? "trending" : "discover";
     const favoriteIds = mergeFavoriteIds(getTransferFavoriteIds(state), this._remoteFavoritePostIds || []);
     const favoriteMap = buildFavoriteMap(favoriteIds);
-    const transferPosts =
+    const rawTransferPosts =
       this._remoteTransferLoaded === true
         ? normalizeCloudTransferPosts(this._remoteTransferPosts)
         : filterTransferPosts(
@@ -320,6 +321,10 @@ Page({
             filterId,
             favoriteMap
           );
+    const transferPosts =
+      currentTab === "discover" && state.tasteProfile
+        ? rankCommunityPosts(rawTransferPosts, state.tasteProfile)
+        : rawTransferPosts;
     const columns = buildFeedColumns(transferPosts);
 
     this.setData({
