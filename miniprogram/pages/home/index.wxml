@@ -197,6 +197,7 @@
         <view class="hero-copy-text">{{heroCopyText}}</view>
       </view>
     </view>
+    <view wx:if="{{dressCodeTip}}" class="hero-dress-code-tip">{{dressCodeTip}}</view>
     <view class="hero-actions">
       <view class="primary-btn {{heroActionDisabled || outfitSavePending ? 'primary-btn-disabled' : ''}}" bindtap="onPrimaryTap">{{heroActionText}}</view>
       <view class="secondary-btn hero-poster-btn" bindtap="onGeneratePosterTap">生成海报</view>

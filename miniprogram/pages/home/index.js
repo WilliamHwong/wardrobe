@@ -17,6 +17,7 @@ const { recordTasteFeedback } = require("../../utils/taste-profile");
 const { buildOotdPosterSpec } = require("../../utils/poster-layout");
 const { renderOotdPosterToContext } = require("../../utils/poster-renderer");
 const { getActiveTheme } = require("../../utils/theme");
+const { evaluateDressCode } = require("../../utils/dress-code");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -2031,6 +2032,7 @@ Page({
       weather: this.weatherData,
       sensitivity: state && state.preferences && state.preferences.tempSensitivity
     });
+    const dressCodeAdvice = evaluateDressCode(heroBundleItems, selectedSceneId);
 
     this.setData({
       selectedScene: selectedSceneId,
@@ -2038,6 +2040,7 @@ Page({
       greetingName: getDisplayNickname(state),
       heroSelectedLook: cachedScene.lookName,
       outfitScoreBadge,
+      dressCodeTip: dressCodeAdvice.tipText,
       canEditHeroSlots: !!authState.isLoggedIn,
       showHeroAiTips,
       heroLookSource,

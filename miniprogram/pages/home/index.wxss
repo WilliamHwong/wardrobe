@@ -691,3 +691,13 @@
   font-weight: 600;
   line-height: 1.45;
 }
+
+.hero-dress-code-tip {
+  margin: 14rpx 24rpx 0;
+  padding: 10rpx 16rpx;
+  border-radius: 14rpx;
+  background: var(--bg-card-soft, #f4ece6);
+  color: var(--text-secondary, #8e7b73);
+  font-size: 21rpx;
+  line-height: 1.45;
+}
