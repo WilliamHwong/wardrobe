@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **购前理性买衣评估器**（`utils/purchase-advisor` + `pages/wardrobe`）：订单/清单导入预览实时评估重复单品数、现有衣橱搭配兼容数、回本穿着次数与 0～100 理性建议分。
+- **穿搭灵感社区偏好个性化排序**（`utils/community-ranker` + `pages/inspiration`）：发现流结合个人 `tasteProfile` 智能重排并在帖子卡片展示「契合偏好」标签。
 - **衣橱资产与闲置回血账本**（`utils/wardrobe-budget` + `pages/profile`）：核算总投入、闲置沉没成本、已售出回血、净投入、均次 CPW 与年度预算健康度，接入个人中心资产卡片。
 - **全天温差洋葱叠穿提醒**（`utils/temp-curve` + `pages/home`）：当早晚温差 ≥ 8℃ 时在首页天气卡片自动展示洋葱叠穿建议，结合个人冷热敏感度动态调整。
 - **智能换季收纳规划**（`utils/seasonal-rotation` + `pages/wardrobe`）：自动拆分当季主力、反季待收纳与备换下季单品，附羽绒/羊毛/真丝/皮具专属防潮防虫收纳贴士并接入衣橱诊断面板。
