@@ -17,6 +17,7 @@ const {
   summarizeScenePreferences
 } = require("../../utils/profile-streak");
 const { summarizeTasteProfile } = require("../../utils/taste-profile");
+const { buildBudgetLedger } = require("../../utils/wardrobe-budget");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -405,7 +406,8 @@ Page({
     checkinTier: resolveCheckinTier(0),
     topWornItems: [],
     favoriteSceneLabel: "",
-    tasteSummary: summarizeTasteProfile(null)
+    tasteSummary: summarizeTasteProfile(null),
+    budgetLedger: buildBudgetLedger([])
   },
 
   onShow() {
@@ -720,6 +722,7 @@ Page({
     const sceneSummary = summarizeScenePreferences(authState.isLoggedIn ? state.outfitRecords : []);
     const favoriteSceneLabel = PROFILE_SCENE_LABELS[sceneSummary.favoriteScene] || "";
     const tasteSummary = summarizeTasteProfile(authState.isLoggedIn ? state.tasteProfile : null);
+    const budgetLedger = buildBudgetLedger(userWardrobeItems);
 
     this.setData({
       stats,
@@ -727,6 +730,7 @@ Page({
       topWornItems,
       favoriteSceneLabel,
       tasteSummary,
+      budgetLedger,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

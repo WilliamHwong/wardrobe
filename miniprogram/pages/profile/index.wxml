@@ -58,6 +58,13 @@
       </view>
       <view class="profile-taste-copy">{{tasteSummary.summaryText}}</view>
     </view>
+    <view wx:if="{{budgetLedger}}" class="profile-budget-box">
+      <view class="profile-taste-head">
+        <text class="profile-taste-title">衣橱资产与回血账本</text>
+        <text class="profile-taste-level">{{budgetLedger.budgetAlert.label}}</text>
+      </view>
+      <view class="profile-taste-copy">{{budgetLedger.summaryText}}</view>
+    </view>
     <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
       <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
       <view class="profile-top-worn-list">
