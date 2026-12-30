@@ -2,9 +2,12 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.6.0] - 2026-12-30
+
+汇总 **Wave 11 – Wave 15** 五大里程碑重磅更新：个人审美反馈飞轮、首页 OOTD 杂志海报导出、7 天周穿搭排班、换季收纳与极简旅行胶囊、资产回血账本、购前理性评估器与年度穿搭战报。
 
 ### Added
+- **个人穿搭战报（Wardrobe Wrapped）**（`utils/wardrobe-wrapped` + `pages/profile`）：一键生成包含「衣橱风格人格称号」、KPI 四宫格、本命战袍、省钱冠军与分享文案复制的专属穿搭战报弹窗。
 - **购前理性买衣评估器**（`utils/purchase-advisor` + `pages/wardrobe`）：订单/清单导入预览实时评估重复单品数、现有衣橱搭配兼容数、回本穿着次数与 0～100 理性建议分。
 - **穿搭灵感社区偏好个性化排序**（`utils/community-ranker` + `pages/inspiration`）：发现流结合个人 `tasteProfile` 智能重排并在帖子卡片展示「契合偏好」标签。
 - **衣橱资产与闲置回血账本**（`utils/wardrobe-budget` + `pages/profile`）：核算总投入、闲置沉没成本、已售出回血、净投入、均次 CPW 与年度预算健康度，接入个人中心资产卡片。
@@ -14,7 +17,7 @@
 - **个人审美反馈飞轮**（`utils/taste-profile` + `pages/home` + `pages/profile`）：首页确认穿搭（+3）与手动替换单品（-1/+1.5）自动沉淀个人配色/风格偏好权重，并在个人中心实时展示「个人审美画像」与默契度。
 - **首页 OOTD 杂志海报 Canvas 2D 一键导出**（`pages/home` 接入 `utils/poster-layout` + `utils/poster-renderer`）：支持跟随全部 14 套皮肤配色生成 750×1200 OOTD 海报并一键保存相册。
 - **穿搭记录页「周计划」7 天自动排班视图**（`pages/profile-records` 接入 `utils/weekly-planner`）：列表 / 月历 / 周计划三视图切换，支持一键换一组排班。
-- **离线性能基准与架构护城河白皮书**（`tools/bench-offline.js`、`docs/architecture-moat.md`），离线回归测试增至 **114 套**。
+- **离线性能基准与架构护城河白皮书**（`tools/bench-offline.js`、`docs/architecture-moat.md`），全仓离线回归测试增至 **125 套**。
 
 ## [v1.5.0] - 2026-12-30
 
@@ -132,6 +135,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.6.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.6.0
 [v1.5.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.5.0
 [v1.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.4.0
 [v1.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.3.0
