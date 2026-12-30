@@ -21,7 +21,75 @@ const REQUEST_TIMEOUT_MS = Math.max(
 );
 // 构建标识：用于确认「云端跑的到底是哪一版代码」。
 // 每次改动云函数后请递增此值，云端测试返回 { action:"ping" } 时即可据此判断部署是否生效。
-const AI_GATEWAY_BUILD = "2026-12-25.1";
+const AI_GATEWAY_BUILD = "2026-12-30.1";
+const SECRET_PLACEHOLDER_MARKERS = [
+  "replace",
+  "changeme",
+  "your-",
+  "placeholder",
+  "dummy",
+  "0123456789",
+  "请用",
+  "请填入"
+];
+
+function shannonEntropyBits(value) {
+  const str = String(value || "");
+  if (!str) return 0;
+  const counts = Object.create(null);
+  for (let i = 0; i < str.length; i += 1) {
+    const ch = str[i];
+    counts[ch] = (counts[ch] || 0) + 1;
+  }
+  let bitsPerChar = 0;
+  const len = str.length;
+  Object.keys(counts).forEach((ch) => {
+    const p = counts[ch] / len;
+    bitsPerChar -= p * Math.log2(p);
+  });
+  return Math.round(bitsPerChar * len * 100) / 100;
+}
+
+function auditSecretStrength(name, rawValue, minLen = 32) {
+  const value = String(rawValue || "").trim();
+  if (!value) return [];
+  const warnings = [];
+  const lower = value.toLowerCase();
+  const uniqueCount = new Set(value.split("")).size;
+  if (value.length < minLen) {
+    warnings.push(`${name} 长度不足 ${minLen} 位，建议用 openssl rand -hex 32 生成`);
+  }
+  if (uniqueCount < 8 || shannonEntropyBits(value) < 64) {
+    warnings.push(`${name} 熵值偏低，请更换为高随机性密钥`);
+  }
+  if (SECRET_PLACEHOLDER_MARKERS.some((m) => lower.includes(m))) {
+    warnings.push(`${name} 包含占位符文本，请立即替换为真实随机密钥`);
+  }
+  return warnings;
+}
+
+function buildGatewaySecurityWarnings(envObj, provider) {
+  const src = envObj || {};
+  const warnings = [];
+  if (provider === "fastapi") {
+    warnings.push(...auditSecretStrength("RELAY_SIGNING_SECRET", src.RELAY_SIGNING_SECRET, 32));
+  }
+  if (provider === "aliyun-dashscope") {
+    warnings.push(...auditSecretStrength("ALIYUN_API_KEY", src.ALIYUN_API_KEY, 16));
+  }
+  const fnTimeout = parseInt(src.AI_GATEWAY_FUNCTION_TIMEOUT_MS, 10) || 60000;
+  if (fnTimeout < 30000) {
+    warnings.push("AI_GATEWAY_FUNCTION_TIMEOUT_MS 小于 30000ms，建议控制台与环境变量统一设为 60000");
+  }
+  return warnings;
+}
+
+function parseRetryAfterSeconds(headers) {
+  if (!headers || typeof headers !== "object") return 0;
+  const raw = headers["retry-after"] || headers["Retry-After"] || "";
+  const sec = parseInt(String(raw).trim(), 10);
+  return Number.isFinite(sec) && sec > 0 ? Math.min(sec, 3600) : 0;
+}
 const ALLOWED_TEXT_CHAT_PURPOSES = new Set([
   "outfit-match",
   "travel-packing",
@@ -147,9 +215,17 @@ function b64url(value) {
 }
 
 function signRelayToken(userHash, itemId) {
+  const safeHash = String(userHash || "").trim();
+  const safeItemId = String(itemId || "").trim();
+  if (!/^[a-f0-9]{64}$/.test(safeHash)) {
+    throw new Error("AI_GATEWAY_INVALID_USER_HASH");
+  }
+  if (!safeItemId || safeItemId.length > 128 || safeItemId.includes("..") || /[\r\n\0]/.test(safeItemId)) {
+    throw new Error("AI_GATEWAY_INVALID_ITEM_ID");
+  }
   const payload = {
-    user_hash: userHash,
-    item_id: itemId,
+    user_hash: safeHash,
+    item_id: safeItemId,
     exp: Math.floor(Date.now() / 1000) + 300,
     nonce: crypto.randomBytes(16).toString("hex")
   };
@@ -257,12 +333,18 @@ function requestHttps(hostname, path, method, headers, body, timeoutMs, maxBytes
           let upstreamCode = "";
           try {
             const parsed = JSON.parse(detail);
-            upstreamCode = String(parsed && parsed.detail && parsed.detail.code || "").replace(/[^A-Z0-9_]/g, "").slice(0, 40);
+            const rawCode =
+              (parsed && parsed.detail && (parsed.detail.code || parsed.detail.errorCode)) ||
+              (parsed && (parsed.code || parsed.errorCode)) ||
+              "";
+            upstreamCode = String(rawCode).replace(/[^A-Z0-9_]/g, "").slice(0, 40);
           } catch (error) {
             upstreamCode = "";
           }
+          const retryAfterSec = parseRetryAfterSeconds(response.headers);
           const error = new Error(`${errorPrefix}_HTTP_${status}`);
           if (upstreamCode) error.upstreamCode = upstreamCode;
+          if (retryAfterSec > 0) error.retryAfterSec = retryAfterSec;
           finish(error);
         });
         return;
@@ -517,7 +599,7 @@ async function generateTransparentImage(event, deadline) {
   const mode = String(event.mode || "");
   const attemptId = String(event.attemptId || "");
   if (((!taskKey || mode === "recreate") && !/^https:\/\//i.test(imageUrl)) || !/^[a-z0-9_-]{1,128}$/i.test(owner) ||
-      !/^[a-f0-9]{32}$/.test(outputId) || !/^[A-Za-z0-9_.:-]{1,128}$/.test(itemId)) {
+      !/^[a-f0-9]{32}$/.test(outputId) || !/^[A-Za-z0-9_.:-]{1,128}$/.test(itemId) || itemId.includes("..")) {
     throw new Error("AI_GATEWAY_FASTAPI_INVALID_IMAGE_INPUT");
   }
   if ((taskKey && !/^[a-f0-9]{64}$/.test(taskKey)) ||
@@ -571,6 +653,7 @@ async function generateTransparentImage(event, deadline) {
     queried = await request(path, "GET", null);
   } catch (error) {
     if (error.message === "AI_GATEWAY_FASTAPI_HTTP_404") throw taskError("TASK_NOT_FOUND");
+    if (error.upstreamCode) throw taskError(error.upstreamCode);
     throw error;
   }
   const status = queried && queried.status;
@@ -866,6 +949,10 @@ exports.main = async (event = {}, context = {}) => {
         { name: "ARCAI_VISION_MODEL", required: arcAiVisionEnabled() }
       ]);
       report.build = AI_GATEWAY_BUILD;
+      report.transparentProvider = provider || "disabled";
+      const securityWarnings = buildGatewaySecurityWarnings(process.env, provider);
+      report.securityWarnings = securityWarnings;
+      report.securityOk = securityWarnings.length === 0;
       const aliyunPeek = isAliyun ? require("./providers/aliyun-config").peekAliyunConfig(process.env) : null;
       report.wardrobeTransparentRoute = isAliyun
         ? {
