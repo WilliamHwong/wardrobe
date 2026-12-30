@@ -20,6 +20,8 @@ const { getActiveTheme } = require("../../utils/theme");
 const { evaluateDressCode } = require("../../utils/dress-code");
 const { evaluateFabricCompatibility } = require("../../utils/fabric-compat");
 const { evaluateSilhouetteBalance } = require("../../utils/silhouette-balance");
+const { recommendFootwearAndBag } = require("../../utils/shoe-bag-matcher");
+const { buildCommuteChecklist } = require("../../utils/commute-readiness");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -2037,6 +2039,16 @@ Page({
     const dressCodeAdvice = evaluateDressCode(heroBundleItems, selectedSceneId);
     const fabricAdvice = evaluateFabricCompatibility(heroBundleItems, this.weatherData);
     const silhouetteAdvice = evaluateSilhouetteBalance(heroBundleItems);
+    const accessoryAdvice = recommendFootwearAndBag(
+      heroBundleItems,
+      getUserWardrobeItems(state),
+      { scene: selectedSceneId, weather: this.weatherData }
+    );
+    const readinessChecklist = buildCommuteChecklist(
+      heroBundleItems,
+      this.weatherData,
+      { scene: selectedSceneId }
+    );
 
     this.setData({
       selectedScene: selectedSceneId,
@@ -2047,6 +2059,8 @@ Page({
       dressCodeTip: dressCodeAdvice.tipText,
       fabricCompatTip: fabricAdvice.tipText,
       silhouetteTip: silhouetteAdvice.tipText,
+      accessoryMatchTip: accessoryAdvice.tipText,
+      commuteReadinessTip: readinessChecklist.tipText,
       canEditHeroSlots: !!authState.isLoggedIn,
       showHeroAiTips,
       heroLookSource,

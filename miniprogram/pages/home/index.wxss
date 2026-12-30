@@ -694,7 +694,9 @@
 
 .hero-dress-code-tip,
 .hero-fabric-tip,
-.hero-silhouette-tip {
+.hero-silhouette-tip,
+.hero-accessory-tip,
+.hero-readiness-tip {
   margin: 14rpx 24rpx 0;
   padding: 10rpx 16rpx;
   border-radius: 14rpx;

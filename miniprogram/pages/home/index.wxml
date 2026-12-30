@@ -200,6 +200,8 @@
     <view wx:if="{{dressCodeTip}}" class="hero-dress-code-tip">{{dressCodeTip}}</view>
     <view wx:if="{{fabricCompatTip}}" class="hero-fabric-tip">{{fabricCompatTip}}</view>
     <view wx:if="{{silhouetteTip}}" class="hero-silhouette-tip">{{silhouetteTip}}</view>
+    <view wx:if="{{accessoryMatchTip}}" class="hero-accessory-tip">{{accessoryMatchTip}}</view>
+    <view wx:if="{{commuteReadinessTip}}" class="hero-readiness-tip">{{commuteReadinessTip}}</view>
     <view class="hero-actions">
       <view class="primary-btn {{heroActionDisabled || outfitSavePending ? 'primary-btn-disabled' : ''}}" bindtap="onPrimaryTap">{{heroActionText}}</view>
       <view class="secondary-btn hero-poster-btn" bindtap="onGeneratePosterTap">生成海报</view>
