@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- **穿搭重复疲劳与新鲜度评分**（`utils/outfit-fatigue` + `pages/profile-records`）：分析近 14 次穿搭记录计算 0～100 新鲜度分并提醒近期连穿高频单品。
+- **场合着装礼仪检查器**（`utils/dress-code` + `pages/home`）：针对通勤、面试、商务、婚礼宾客、轻户外等场景给出得体认证与避雷提示，接入首页搭配卡片。
 - **衣橱「孤岛单品」检测与拯救建议**（`utils/outfit-islands` + `pages/wardrobe`）：计算每件单品的衣橱可搭连线数，在衣橱诊断面板自动揪出难搭孤岛单品并给出基础色拯救方案。
 - **身形比例与版型穿搭贴士**（`utils/fit-profile` + `pages/profile`）：结合个人身高/体重/性别提供正向剪裁与比例建议，接入个人中心卡片。
 - **10×10 / 7×7 / 333 胶囊穿搭挑战引擎**（`utils/capsule-challenge` + `pages/profile-records`）：自动精选百搭挑战单品池并在穿搭记录「周计划」视图顶部展示 10×10 挑战进度条。
