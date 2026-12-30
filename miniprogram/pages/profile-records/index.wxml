@@ -22,6 +22,11 @@
         data-mode="calendar"
         bindtap="onViewModeTap"
       >月历</view>
+      <view
+        class="record-toggle-btn {{viewMode === 'weekly' ? 'record-toggle-btn-active' : ''}}"
+        data-mode="weekly"
+        bindtap="onViewModeTap"
+      >周计划</view>
     </view>
   </view>
 
@@ -67,7 +72,27 @@
     </view>
   </view>
 
-  <block wx:if="{{visibleRecords.length}}">
+  <view wx:if="{{viewMode === 'weekly'}}" class="section soft-card weekly-plan-card">
+    <view class="weekly-plan-head">
+      <view class="weekly-plan-summary">{{weeklySummaryText}}</view>
+      <view class="weekly-plan-refresh" bindtap="onRegenerateWeeklyPlan">换一组排班</view>
+    </view>
+    <view class="weekly-plan-list">
+      <view wx:for="{{weeklyPlan.days}}" wx:key="dayIndex" class="weekly-day-row">
+        <view class="weekly-day-label">{{item.label}}</view>
+        <view class="weekly-day-items">
+          <text wx:if="{{item.dress}}" class="weekly-day-pill">{{item.dress.title}}</text>
+          <text wx:if="{{item.top}}" class="weekly-day-pill">{{item.top.title}}</text>
+          <text wx:if="{{item.bottom}}" class="weekly-day-pill">{{item.bottom.title}}</text>
+          <text wx:if="{{item.outerwear}}" class="weekly-day-pill">{{item.outerwear.title}}</text>
+          <text wx:if="{{item.shoes}}" class="weekly-day-pill">{{item.shoes.title}}</text>
+          <text wx:if="{{!item.dress && !item.top && !item.bottom}}" class="weekly-day-empty">待补充衣橱单品</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{viewMode !== 'weekly' && visibleRecords.length}}">
     <view
       wx:for="{{visibleRecords}}"
       wx:key="id"
@@ -103,7 +128,7 @@
     </view>
   </block>
 
-  <view wx:else class="section soft-card empty-card">
+  <view wx:elif="{{viewMode !== 'weekly'}}" class="section soft-card empty-card">
     <view class="empty-title">还没有收录记录</view>
     <view class="meta-text">在今日穿搭里点下“收下”后，这里会自动沉淀你的搭配决定。</view>
   </view>

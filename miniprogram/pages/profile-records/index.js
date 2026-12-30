@@ -6,6 +6,7 @@ const {
   buildCalendarCells,
   normalizeRecordDateKey
 } = require("../../utils/calendar-grid");
+const { buildWeeklyPlan, summarizeWeeklyPlan } = require("../../utils/weekly-planner");
 
 const PROFILE_RECORDS_REFRESH_TTL_MS = 60 * 1000;
 const DELETE_ICON = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -251,6 +252,13 @@ Page({
       this.data.viewMode === "calendar" && selectedDate
         ? records.filter((rec) => rec.dateKey === selectedDate)
         : records;
+    const rawWardrobe = Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [];
+    const weeklySeedOffset = Number(this.data.weeklySeedOffset || 0);
+    const rotatedWardrobe = weeklySeedOffset > 0 && rawWardrobe.length > 1
+      ? rawWardrobe.slice(weeklySeedOffset % rawWardrobe.length).concat(rawWardrobe.slice(0, weeklySeedOffset % rawWardrobe.length))
+      : rawWardrobe;
+    const weeklyPlan = buildWeeklyPlan(rotatedWardrobe, [], { days: 7 });
+    const weeklySummaryText = summarizeWeeklyPlan(weeklyPlan);
     this.setData({
       records,
       visibleRecords,
@@ -258,16 +266,24 @@ Page({
       monthLoggedDays: summary.loggedDays,
       wearStreak,
       monthCoverageText: `${Math.round(summary.coverageRate * 100)}%`,
-      calendarGrid
+      calendarGrid,
+      weeklyPlan,
+      weeklySummaryText
     });
   },
 
   onViewModeTap(event) {
     const mode = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.mode) || "list");
-    if (mode !== "list" && mode !== "calendar") return;
+    if (mode !== "list" && mode !== "calendar" && mode !== "weekly") return;
     this.setData({
       viewMode: mode,
-      selectedDate: mode === "list" ? "" : this.data.selectedDate
+      selectedDate: mode === "calendar" ? this.data.selectedDate : ""
+    }, () => this.syncPage());
+  },
+
+  onRegenerateWeeklyPlan() {
+    this.setData({
+      weeklySeedOffset: Number(this.data.weeklySeedOffset || 0) + 1
     }, () => this.syncPage());
   },
 
