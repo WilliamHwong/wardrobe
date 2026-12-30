@@ -27,6 +27,7 @@ const {
   applyBatchDelete,
   findSimilarWardrobeItems
 } = require("../../utils/wardrobe-batch");
+const { analyzeWardrobeGaps } = require("../../utils/wardrobe-gap");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1384,6 +1385,7 @@ Page({
     searchKeyword: "",
     showDiagnosisSheet: false,
     diagnosisReport: buildWardrobeDiagnosis([], {}),
+    gapReport: analyzeWardrobeGaps([]),
     showOnboardingMask: false,
     onboardingStep: 0,
     onboardingTitle: "",
@@ -1599,6 +1601,7 @@ Page({
     });
     const sortOption = SORT_OPTIONS.find((option) => option.id === this.data.sortKey) || SORT_OPTIONS[0];
     const diagnosisReport = buildWardrobeDiagnosis(wardrobeItems, favoriteMap);
+    const gapReport = analyzeWardrobeGaps(wardrobeItems);
 
     this.setData({
       initialLoading: false,
@@ -1611,6 +1614,7 @@ Page({
       isLoggedIn,
       sortLabel: sortOption.label,
       diagnosisReport,
+      gapReport,
       spotlightTitle: spotlight.title,
       spotlightText: spotlight.text,
       spotlightImage: getRenderableImageSource(spotlightSource, previewUrlMap),
@@ -2625,6 +2629,7 @@ Page({
     const favoriteMap = toFavoriteMap(state.favorites || []);
     this.setData({
       diagnosisReport: buildWardrobeDiagnosis(wardrobeItems, favoriteMap),
+      gapReport: analyzeWardrobeGaps(wardrobeItems),
       showDiagnosisSheet: true
     });
   },

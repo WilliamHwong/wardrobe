@@ -374,6 +374,19 @@
         <view wx:for="{{diagnosisReport.tips}}" wx:key="*this" class="diagnosis-tip-item">• {{item}}</view>
       </view>
 
+      <block wx:if="{{gapReport && gapReport.recommendations && gapReport.recommendations.length}}">
+        <view class="diagnosis-section-title">智能补衣建议（胶囊均衡度 {{gapReport.score}} 分）</view>
+        <view class="gap-list">
+          <view wx:for="{{gapReport.recommendations}}" wx:key="id" class="gap-card">
+            <view class="gap-card-head">
+              <view class="gap-card-title">{{item.title}}</view>
+              <view class="gap-card-tag">{{item.priority === 'high' ? '优先补齐' : '建议补充'}}</view>
+            </view>
+            <view class="gap-card-reason">{{item.reason}}</view>
+          </view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
