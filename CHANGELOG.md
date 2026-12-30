@@ -2,6 +2,21 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.4.0] - 2026-12-30
+
+全栈安全能力对齐 `wardrobe-api v1.4.0`（密钥熵值体检、路径穿越拦截、429/413 精细错误码），并正式上线多衣橱空间切换、个人中心打卡勋章与常穿榜、面料洗护状态与 7 天周穿搭引擎。
+
+### Added
+- **云端网关安全强化与 `wardrobe-api v1.4.0` 全面对齐**（`cloudfunctions/aiGateway/index.js`，`AI_GATEWAY_BUILD = 2026-12-30.1`）：
+  - `signRelayToken` 与入参守卫新增严格 `user_hash`（64 位小写 hex）校验与 `itemId` 路径穿越（`..` / 控制字符）拦截。
+  - `requestHttps` 透传 `Retry-After` 与 `wardrobe-api v1.4.0` 安全错误码（`AUTH_TEMPORARILY_BLOCKED`、`PAYLOAD_TOO_LARGE`、`RATE_LIMITED` 等）。
+  - `envCheck` 新增离线密钥强度与熵值审计（`securityWarnings` / `securityOk`，绝不泄露明文密钥），并同步接入个人中心「系统与存储自检」弹窗（`utils/env-check-summary` + `utils/error-catalog`）。
+- **个人中心穿搭打卡勋章与常穿 TOP 3 卡片**（`pages/profile` 接入 `utils/profile-streak`）：登录态实时展示当前打卡段位（初入衣橱 → 穿搭达人 → 衣橱主理人 → 风格 ICON）、升级进度、最常穿搭场景及常穿 TOP 3 单品榜。
+- **我的衣橱多空间切换器**（`pages/wardrobe` 接入 `utils/multi-wardrobe`）：衣橱页顶部新增多空间胶囊条，支持在「我的衣橱」与自定义空间（如伴侣衣橱、换季收纳，最多 5 个）间一键切换与新建。
+- **面料洗护与待洗篮纯逻辑引擎**（`utils/garment-care`）：按真丝/羊毛/羊绒/羽绒/牛仔/皮具/亚麻/贴身/外套自动匹配洗护建议与推荐穿着周期，支持待洗/清洗中状态无副作用流转与汇总。
+- **7 天温度自适应周穿搭规划引擎**（`utils/weekly-planner`）：结合 7 天预报温度自动排班周一至周日穿搭（自动排除已售与清洗中单品、低温自动加外套、尽量不重复），支持单日槽位替换与周胶囊摘要。
+- 新增 6 套离线测试（覆盖网关安全体检、v1.4.0 错误码、洗护引擎、周穿搭引擎与页面接线验证），全仓离线回归测试增至 **107 套**。
+
 ## [v1.3.0] - 2026-12-30
 
 兑现 [Roadmap #3](https://github.com/hwl931674931/wardrobe/issues/3) 核心高票需求：穿搭月历视图、智能补衣建议、14 套 WCAG AA 皮肤、OOTD 杂志海报引擎与核心页面纯逻辑抽离。
@@ -93,6 +108,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.4.0
 [v1.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.3.0
 [v1.2.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.2.0
 [v1.1.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.1.0
