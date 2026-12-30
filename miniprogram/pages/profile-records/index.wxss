@@ -377,3 +377,14 @@
   border-radius: 999rpx;
   background: var(--accent, #74575b);
 }
+
+.fatigue-strip {
+  padding: 16rpx 22rpx;
+}
+
+.fatigue-strip-text {
+  color: var(--text-primary, #4e403d);
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.45;
+}

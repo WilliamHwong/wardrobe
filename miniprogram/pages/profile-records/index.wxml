@@ -45,6 +45,10 @@
     </view>
   </view>
 
+  <view wx:if="{{fatigueReport && fatigueReport.recentCount > 0}}" class="section soft-card fatigue-strip">
+    <text class="fatigue-strip-text">{{fatigueReport.summaryText}}</text>
+  </view>
+
   <view wx:if="{{viewMode === 'calendar'}}" class="section soft-card calendar-card">
     <view class="calendar-nav">
       <view class="calendar-nav-btn" bindtap="onPrevMonthTap">‹</view>
