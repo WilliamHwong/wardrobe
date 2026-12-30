@@ -25,6 +25,7 @@
         <view class="meta-text">{{weatherTips}}</view>
       </view>
     </view>
+    <view wx:if="{{onionLayerBanner}}" class="weather-onion-banner">{{onionLayerBanner}}</view>
   </view>
 
   <view class="section">

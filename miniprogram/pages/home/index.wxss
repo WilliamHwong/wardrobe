@@ -680,3 +680,14 @@
 .poster-preview-actions .primary-btn {
   flex: 1;
 }
+
+.weather-onion-banner {
+  margin-top: 14rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 14rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.45;
+}

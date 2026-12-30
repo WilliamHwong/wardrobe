@@ -7,6 +7,7 @@ const { shouldShowStep, advanceStep, skipOnboarding, startOnboarding } = require
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { getGreetingMeta } = require("../../utils/greeting");
 const { buildLayerAdvice } = require("../../utils/weather-advice");
+const { buildOnionLayerPlan } = require("../../utils/temp-curve");
 const { padNumber, getTodayString } = require("../../utils/date-helper");
 const { buildOutfitShareCard } = require("../../utils/share-card");
 const { getWeatherIconSvg, formatWeatherTemperature: formatWeatherTemperatureBase } = require("../../utils/weather-icons");
@@ -1537,6 +1538,8 @@ function buildWeatherViewState(currentScene, weatherData, options = {}) {
     String(weather.tips || "").trim() ||
     (weatherData ? buildLayerAdvice(weather, options.sensitivity).summary : "");
 
+  const onionPlan = buildOnionLayerPlan(weather, options.sensitivity);
+
   return {
     weatherCity: weather.city || DEFAULT_WEATHER.city,
     weatherTemp: weather.temperature || DEFAULT_WEATHER.temperature,
@@ -1547,6 +1550,7 @@ function buildWeatherViewState(currentScene, weatherData, options = {}) {
     weatherTips: weatherTips ? `${weatherTips} ${scene.widgetCopy}` : scene.widgetCopy,
     weatherLoading,
     weatherBadgeText: "\u4eca\u65e5\u63d0\u793a",
+    onionLayerBanner: onionPlan.showBanner ? onionPlan.bannerText : "",
     moreTitleText: "\u5176\u4ed6\u7075\u611f",
     viewAllText: "\u67e5\u770b\u5168\u90e8"
   };
