@@ -1162,3 +1162,24 @@
   font-size: 20rpx;
   font-weight: 600;
 }
+
+.rotation-card {
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: var(--bg-card-soft, #f7f0ec);
+  border: 1rpx solid var(--border-color, #eae0d8);
+}
+
+.rotation-summary {
+  color: var(--text-primary, #463836);
+  font-size: 23rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rotation-tip {
+  margin-top: 8rpx;
+  color: var(--text-secondary, #625551);
+  font-size: 22rpx;
+  line-height: 1.5;
+}

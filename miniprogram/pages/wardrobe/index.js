@@ -36,6 +36,7 @@ const {
 } = require("../../utils/multi-wardrobe");
 const { parseOrderTextToDrafts } = require("../../utils/order-import");
 const { evaluateGarmentCareStatus, inferCareProfile } = require("../../utils/garment-care");
+const { buildSeasonalRotationPlan } = require("../../utils/seasonal-rotation");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1398,6 +1399,7 @@ Page({
     showDiagnosisSheet: false,
     diagnosisReport: buildWardrobeDiagnosis([], {}),
     gapReport: analyzeWardrobeGaps([]),
+    rotationPlan: buildSeasonalRotationPlan([]),
     showOrderImportSheet: false,
     orderImportText: "",
     orderImportDrafts: [],
@@ -1628,6 +1630,7 @@ Page({
     const sortOption = SORT_OPTIONS.find((option) => option.id === this.data.sortKey) || SORT_OPTIONS[0];
     const diagnosisReport = buildWardrobeDiagnosis(wardrobeItems, favoriteMap);
     const gapReport = analyzeWardrobeGaps(wardrobeItems);
+    const rotationPlan = buildSeasonalRotationPlan(wardrobeItems);
 
     this.setData({
       initialLoading: false,
@@ -1643,6 +1646,7 @@ Page({
       sortLabel: sortOption.label,
       diagnosisReport,
       gapReport,
+      rotationPlan,
       spotlightTitle: spotlight.title,
       spotlightText: spotlight.text,
       spotlightImage: getRenderableImageSource(spotlightSource, previewUrlMap),
@@ -2662,6 +2666,7 @@ Page({
     this.setData({
       diagnosisReport: buildWardrobeDiagnosis(wardrobeItems, favoriteMap),
       gapReport: analyzeWardrobeGaps(wardrobeItems),
+      rotationPlan: buildSeasonalRotationPlan(wardrobeItems),
       showDiagnosisSheet: true
     });
   },

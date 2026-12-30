@@ -434,6 +434,14 @@
         </view>
       </block>
 
+      <block wx:if="{{rotationPlan}}">
+        <view class="diagnosis-section-title">换季收纳规划（当前{{rotationPlan.currentSeason}}季）</view>
+        <view class="rotation-card">
+          <view class="rotation-summary">{{rotationPlan.summaryText}}</view>
+          <view wx:for="{{rotationPlan.careTips}}" wx:key="*this" class="rotation-tip">• {{item}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
