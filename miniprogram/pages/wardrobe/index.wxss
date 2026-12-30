@@ -1052,3 +1052,113 @@
   color: var(--accent, #74575b);
   border-style: dashed;
 }
+
+.wardrobe-care-badge {
+  position: absolute;
+  left: 14rpx;
+  bottom: 14rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--accent, #74575b);
+  color: var(--accent-text, #ffffff);
+  font-size: 20rpx;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.editor-care-tip {
+  margin-top: 10rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 14rpx;
+  background: var(--bg-card-soft, #f7f0ec);
+  color: var(--text-secondary, #625551);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.order-import-sheet {
+  max-width: 660rpx;
+  background: var(--bg-card, #ffffff);
+}
+
+.order-import-desc {
+  margin-top: 10rpx;
+  color: var(--text-secondary, #8e7b73);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.order-import-textarea {
+  width: 100%;
+  height: 190rpx;
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 18rpx;
+  background: var(--bg-card-soft, #f7f0ec);
+  color: var(--text-primary, #463836);
+  font-size: 24rpx;
+  box-sizing: border-box;
+}
+
+.order-import-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.order-import-paste-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.order-import-meta {
+  color: var(--text-secondary, #8e7b73);
+  font-size: 22rpx;
+}
+
+.order-preview-list {
+  max-height: 280rpx;
+  margin-top: 14rpx;
+}
+
+.order-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 10rpx;
+  border-radius: 14rpx;
+  background: var(--bg-card-soft, #f7f0ec);
+}
+
+.order-preview-title {
+  flex: 1;
+  color: var(--text-primary, #463836);
+  font-size: 23rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-preview-tags {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.order-preview-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: var(--bg-card, #ffffff);
+  color: var(--accent, #74575b);
+  font-size: 20rpx;
+  font-weight: 600;
+}

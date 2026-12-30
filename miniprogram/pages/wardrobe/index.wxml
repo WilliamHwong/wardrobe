@@ -68,6 +68,13 @@
     <view class="wardrobe-sort-btn" bindtap="onSortTap">{{sortLabel}} ▾</view>
     <view
       wx:if="{{isLoggedIn}}"
+      class="wardrobe-batch-btn"
+      bindtap="onOpenOrderImportTap"
+    >
+      导单
+    </view>
+    <view
+      wx:if="{{isLoggedIn}}"
       class="wardrobe-batch-btn {{batchMode ? 'wardrobe-batch-btn-active' : ''}}"
       bindtap="onToggleBatchMode"
     >
@@ -165,6 +172,9 @@
           <view wx:if="{{item.isSold}}" class="wardrobe-sold-mask">
             <view class="wardrobe-sold-stamp">已售出</view>
           </view>
+          <view wx:elif="{{item.careBadgeText}}" class="wardrobe-care-badge">
+            {{item.careBadgeText}}
+          </view>
           <view class="wardrobe-delete" data-id="{{item.id}}" catchtap="onQuickDelete">
             <image
               class="wardrobe-delete-icon"
@@ -211,6 +221,9 @@
           </view>
           <view wx:if="{{item.isSold}}" class="wardrobe-sold-mask">
             <view class="wardrobe-sold-stamp">已售出</view>
+          </view>
+          <view wx:elif="{{item.careBadgeText}}" class="wardrobe-care-badge">
+            {{item.careBadgeText}}
           </view>
         </view>
         <view class="wardrobe-kind">{{item.displaySubCategory}}</view>
@@ -331,6 +344,20 @@
         />
       </view>
 
+      <view class="editor-switch-row">
+        <view class="editor-switch-label">清洗中（移入待洗篮）</view>
+        <switch
+          checked="{{editForm.inLaundry}}"
+          color="#74575b"
+          data-field="inLaundry"
+          bindchange="onEditorSwitchChange"
+        />
+      </view>
+
+      <view wx:if="{{editForm.careProfile}}" class="editor-care-tip">
+        洗护建议：{{editForm.careProfile.careLabel}}（{{editForm.careProfile.tip}}）
+      </view>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
@@ -414,6 +441,40 @@
       <view class="sheet-actions editor-actions">
         <button wx:if="{{diagnosisReport.idleCount > 0}}" class="secondary-btn sheet-action" bindtap="onDiagnosisFilterIdle">查看闲置单品</button>
         <button class="primary-btn sheet-action" bindtap="onCloseDiagnosisSheet">知道了</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showOrderImportSheet}}" class="sheet-mask" bindtap="onCloseOrderImportSheet">
+    <view class="sheet-panel order-import-sheet" catchtap="onPanelTap">
+      <view class="sheet-title">订单 / 购物清单一键入库</view>
+      <view class="order-import-desc">粘贴淘宝 / 京东 / 小红书商品标题（每行一件，支持含价格），自动提取品类、颜色与季节。</view>
+      <textarea
+        class="order-import-textarea"
+        maxlength="2000"
+        value="{{orderImportText}}"
+        placeholder="示例：&#10;【2026新款】法式白色真丝衬衫 ¥299&#10;水洗浅蓝直筒牛仔裤 189元"
+        bindinput="onOrderImportInput"
+      ></textarea>
+      <view class="order-import-actions-bar">
+        <view class="order-import-paste-btn" bindtap="onPasteOrderClipboardTap">从剪贴板粘贴</view>
+        <view class="order-import-meta">已识别 {{orderImportDrafts.length}} 件{{orderImportSkipped ? ' · 自动去重 ' + orderImportSkipped + ' 件' : ''}}</view>
+      </view>
+      <scroll-view wx:if="{{orderImportDrafts.length}}" scroll-y class="order-preview-list">
+        <view wx:for="{{orderImportDrafts}}" wx:key="id" class="order-preview-row">
+          <view class="order-preview-title">{{item.title}}</view>
+          <view class="order-preview-tags">
+            <text class="order-preview-tag">{{item.categoryLabel}}</text>
+            <text wx:if="{{item.colors.length}}" class="order-preview-tag">{{item.colors[0]}}</text>
+            <text wx:if="{{item.purchasePrice}}" class="order-preview-tag">¥{{item.purchasePrice}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sheet-actions editor-actions">
+        <button class="secondary-btn sheet-action" bindtap="onCloseOrderImportSheet">取消</button>
+        <button class="primary-btn sheet-action" disabled="{{!orderImportDrafts.length}}" bindtap="onConfirmOrderImportTap">
+          一键入库 {{orderImportDrafts.length}} 件
+        </button>
       </view>
     </view>
   </view>

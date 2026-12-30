@@ -34,6 +34,8 @@ const {
   addWardrobeSpace,
   filterItemsBySpace
 } = require("../../utils/multi-wardrobe");
+const { parseOrderTextToDrafts } = require("../../utils/order-import");
+const { evaluateGarmentCareStatus, inferCareProfile } = require("../../utils/garment-care");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1003,6 +1005,8 @@ function buildEditForm(item, fallbackCategory) {
     stylesText: source.styles.join("、"),
     wearCount: String(source.wearCount || 0),
     isIdle: !!source.isIdle,
+    inLaundry: !!source.inLaundry,
+    careProfile: inferCareProfile(source),
     isForTransfer: !!source.isForTransfer,
     isSold: isSoldItem(source),
     transferCommand: source.transferCommand || "",
@@ -1394,6 +1398,10 @@ Page({
     showDiagnosisSheet: false,
     diagnosisReport: buildWardrobeDiagnosis([], {}),
     gapReport: analyzeWardrobeGaps([]),
+    showOrderImportSheet: false,
+    orderImportText: "",
+    orderImportDrafts: [],
+    orderImportSkipped: 0,
     showOnboardingMask: false,
     onboardingStep: 0,
     onboardingTitle: "",
@@ -1597,9 +1605,12 @@ Page({
       const processingOverlay = getProcessingOverlay(item);
       const failureOverlay = processingOverlay ? null : getFailureOverlay(item);
       const previewSource = getPreviewSource(item);
+      const careInfo = evaluateGarmentCareStatus(item);
       return Object.assign({}, item, {
         badge: getItemBadge(item, favoriteMap),
         cpwText: formatCpwText(item),
+        careStatus: careInfo.status,
+        careBadgeText: careInfo.status === "ready" ? "" : careInfo.badgeText,
         previewSource,
         isSold: isSoldItem(item),
         canRetryRecognition: !processingOverlay && canRetryAiProcessing(item),
@@ -2359,6 +2370,10 @@ Page({
       styles: normalizeTextArray(form.stylesText),
       wearCount: Math.max(0, parseInt(form.wearCount, 10) || 0),
       isIdle: !!form.isIdle,
+      inLaundry: !!form.inLaundry,
+      wearsSinceWash: normalizedOriginal && normalizedOriginal.inLaundry && !form.inLaundry
+        ? 0
+        : (normalizedOriginal && normalizedOriginal.wearsSinceWash) || 0,
       isForTransfer,
       transferChannel: "xianyu",
       transferCommand: String(form.transferCommand || "").trim(),
@@ -2711,6 +2726,98 @@ Page({
         wx.showToast({ title: `已创建「${result.space.name}」`, icon: "none" });
       }
     });
+  },
+
+  async onOpenOrderImportTap() {
+    if (!(await app.requireLoginAction())) return;
+    this.setData({
+      showOrderImportSheet: true,
+      orderImportText: "",
+      orderImportDrafts: [],
+      orderImportSkipped: 0
+    });
+  },
+
+  onCloseOrderImportSheet() {
+    this.setData({ showOrderImportSheet: false });
+  },
+
+  refreshOrderImportPreview(rawText) {
+    const state = app.getState();
+    const existing = getUserWardrobeItems(state);
+    const parsed = parseOrderTextToDrafts(rawText, existing);
+    this.setData({
+      orderImportText: rawText,
+      orderImportDrafts: parsed.drafts,
+      orderImportSkipped: parsed.skippedCount
+    });
+  },
+
+  onOrderImportInput(event) {
+    const value = String((event && event.detail && event.detail.value) || "");
+    this.refreshOrderImportPreview(value);
+  },
+
+  onPasteOrderClipboardTap() {
+    if (typeof wx.getClipboardData !== "function") {
+      wx.showToast({ title: "当前环境不支持读取剪贴板", icon: "none" });
+      return;
+    }
+    wx.getClipboardData({
+      success: (res) => {
+        const text = String((res && res.data) || "");
+        if (!text.trim()) {
+          wx.showToast({ title: "剪贴板为空", icon: "none" });
+          return;
+        }
+        this.refreshOrderImportPreview(text);
+      }
+    });
+  },
+
+  async onConfirmOrderImportTap() {
+    const drafts = Array.isArray(this.data.orderImportDrafts) ? this.data.orderImportDrafts : [];
+    if (!drafts.length) {
+      wx.showToast({ title: "请先粘贴商品或订单文本", icon: "none" });
+      return;
+    }
+    const editable = await this.ensureWardrobeEditable();
+    if (!editable) return;
+
+    const now = new Date().toISOString();
+    const spaceId = this.data.activeSpaceId || DEFAULT_SPACE_ID;
+    const created = drafts.map((draft, idx) =>
+      normalizeWardrobeItem({
+        id: `order-${Date.now()}-${idx + 1}`,
+        category: draft.category || "tops",
+        kind: CATEGORY_KIND_MAP[draft.category] || "Item",
+        title: draft.title,
+        image: DEFAULT_SPOTLIGHT_IMAGE,
+        brand: "",
+        purchasePrice: draft.purchasePrice || "",
+        season: draft.season || ["春", "秋"],
+        colors: draft.colors || [],
+        material: draft.material || "",
+        wearCount: 0,
+        wardrobeSpaceId: spaceId,
+        createdAt: now,
+        updatedAt: now
+      })
+    );
+
+    await app.updateState((state) => {
+      const items = getUserWardrobeItems(state);
+      return { wardrobeItems: created.concat(items) };
+    });
+
+    this.setData({
+      showOrderImportSheet: false,
+      orderImportText: "",
+      orderImportDrafts: [],
+      orderImportSkipped: 0
+    });
+    await this.syncPage();
+    wx.showToast({ title: `已批量入库 ${created.length} 件单品`, icon: "none" });
   },
 
   onWardrobeImageError(event) {
