@@ -192,6 +192,19 @@ async function main() {
       const sp = await miniProgram.currentPage();
       const sd = await sp.data();
       check(`subpage:${sub.split("/")[2]}`, Boolean(sd && sd.themeStyle), `theme=${sd && sd.themeId}`);
+      if (sub === "/pages/profile-records/index") {
+        const toggles = await sp.$$(".record-toggle-btn");
+        if (toggles.length >= 2) {
+          await toggles[1].tap();
+          await sleep(300);
+        }
+        const calData = await sp.data();
+        check(
+          "records:calendar-view",
+          calData.viewMode === "calendar" && calData.calendarGrid && Array.isArray(calData.calendarGrid.cells) && calData.calendarGrid.cells.length >= 28,
+          `month=${calData.calendarGrid && calData.calendarGrid.monthLabel}`
+        );
+      }
       await miniProgram.navigateBack();
       await sleep(350);
     }
