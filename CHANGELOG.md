@@ -2,6 +2,14 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Added
+- **个人审美反馈飞轮**（`utils/taste-profile` + `pages/home` + `pages/profile`）：首页确认穿搭（+3）与手动替换单品（-1/+1.5）自动沉淀个人配色/风格偏好权重，并在个人中心实时展示「个人审美画像」与默契度。
+- **首页 OOTD 杂志海报 Canvas 2D 一键导出**（`pages/home` 接入 `utils/poster-layout` + `utils/poster-renderer`）：支持跟随全部 14 套皮肤配色生成 750×1200 OOTD 海报并一键保存相册。
+- **穿搭记录页「周计划」7 天自动排班视图**（`pages/profile-records` 接入 `utils/weekly-planner`）：列表 / 月历 / 周计划三视图切换，支持一键换一组排班。
+- **离线性能基准与架构护城河白皮书**（`tools/bench-offline.js`、`docs/architecture-moat.md`），离线回归测试增至 **114 套**。
+
 ## [v1.5.0] - 2026-12-30
 
 降低衣橱冷启动录入摩擦：上线电商订单/购物清单一键批量入库、相册批量去重引擎，并在衣橱页正式接入面料洗护状态与待洗篮管理。
