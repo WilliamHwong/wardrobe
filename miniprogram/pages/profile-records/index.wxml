@@ -73,6 +73,12 @@
   </view>
 
   <view wx:if="{{viewMode === 'weekly'}}" class="section soft-card weekly-plan-card">
+    <view wx:if="{{capsuleChallenge}}" class="challenge-banner">
+      <view class="challenge-banner-text">{{capsuleChallenge.summaryText}}</view>
+      <view class="challenge-bar-track">
+        <view class="challenge-bar-fill" style="width: {{capsuleChallenge.progressPct}}%;"></view>
+      </view>
+    </view>
     <view class="weekly-plan-head">
       <view class="weekly-plan-summary">{{weeklySummaryText}}</view>
       <view class="weekly-plan-refresh" bindtap="onRegenerateWeeklyPlan">换一组排班</view>

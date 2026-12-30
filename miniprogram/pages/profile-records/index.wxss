@@ -350,3 +350,30 @@
   color: var(--text-secondary, #7d6d66);
   font-size: 21rpx;
 }
+
+.challenge-banner {
+  margin-bottom: 18rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 16rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+}
+
+.challenge-banner-text {
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.challenge-bar-track {
+  margin-top: 10rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: var(--bg-card, #ffffff);
+  overflow: hidden;
+}
+
+.challenge-bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--accent, #74575b);
+}

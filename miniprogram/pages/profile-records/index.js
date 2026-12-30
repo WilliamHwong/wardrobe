@@ -7,6 +7,7 @@ const {
   normalizeRecordDateKey
 } = require("../../utils/calendar-grid");
 const { buildWeeklyPlan, summarizeWeeklyPlan } = require("../../utils/weekly-planner");
+const { evaluateChallengeProgress } = require("../../utils/capsule-challenge");
 
 const PROFILE_RECORDS_REFRESH_TTL_MS = 60 * 1000;
 const DELETE_ICON = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -259,6 +260,7 @@ Page({
       : rawWardrobe;
     const weeklyPlan = buildWeeklyPlan(rotatedWardrobe, [], { days: 7 });
     const weeklySummaryText = summarizeWeeklyPlan(weeklyPlan);
+    const capsuleChallenge = evaluateChallengeProgress(rawRecords, "10x10");
     this.setData({
       records,
       visibleRecords,
@@ -268,7 +270,8 @@ Page({
       monthCoverageText: `${Math.round(summary.coverageRate * 100)}%`,
       calendarGrid,
       weeklyPlan,
-      weeklySummaryText
+      weeklySummaryText,
+      capsuleChallenge
     });
   },
 
