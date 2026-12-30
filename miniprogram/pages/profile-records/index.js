@@ -1,6 +1,11 @@
 const app = getApp();
 const cloud = require("../../utils/cloud");
 const { sceneFilterMap } = require("../../utils/data");
+const {
+  shiftYearMonth,
+  buildCalendarCells,
+  normalizeRecordDateKey
+} = require("../../utils/calendar-grid");
 
 const PROFILE_RECORDS_REFRESH_TTL_MS = 60 * 1000;
 const DELETE_ICON = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -138,6 +143,7 @@ function buildRecordCards(state) {
         reason: String((record && record.reason) || "").trim(),
         dateText: dateParts.dateText,
         timeText: dateParts.timeText,
+        dateKey: normalizeRecordDateKey(record),
         previewItems,
         extraCount: Math.max(0, itemIds.length - previewItems.length),
         isAiRecommended: isAiRecommendedRecord(record, aiRecommendationLookup),
@@ -149,7 +155,13 @@ function buildRecordCards(state) {
 Page({
   data: {
     records: [],
+    visibleRecords: [],
     count: 0,
+    viewMode: "list",
+    calendarYear: new Date().getFullYear(),
+    calendarMonth: new Date().getMonth() + 1,
+    calendarGrid: { monthLabel: "", weekdays: [], cells: [], loggedDays: 0 },
+    selectedDate: "",
     deleteIcon: DELETE_ICON
   },
 
@@ -231,13 +243,62 @@ Page({
     const rawRecords = Array.isArray(state && state.outfitRecords) ? state.outfitRecords : [];
     const summary = summarizeMonthlyOutfits(now.getFullYear(), now.getMonth() + 1, rawRecords);
     const wearStreak = calculateWearStreak(rawRecords, todayKey);
+    const calYear = this.data.calendarYear || now.getFullYear();
+    const calMonth = this.data.calendarMonth || (now.getMonth() + 1);
+    const calendarGrid = buildCalendarCells(calYear, calMonth, rawRecords, todayKey);
+    const selectedDate = this.data.selectedDate || "";
+    const visibleRecords =
+      this.data.viewMode === "calendar" && selectedDate
+        ? records.filter((rec) => rec.dateKey === selectedDate)
+        : records;
     this.setData({
       records,
+      visibleRecords,
       count: records.length,
       monthLoggedDays: summary.loggedDays,
       wearStreak,
-      monthCoverageText: `${Math.round(summary.coverageRate * 100)}%`
+      monthCoverageText: `${Math.round(summary.coverageRate * 100)}%`,
+      calendarGrid
     });
+  },
+
+  onViewModeTap(event) {
+    const mode = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.mode) || "list");
+    if (mode !== "list" && mode !== "calendar") return;
+    this.setData({
+      viewMode: mode,
+      selectedDate: mode === "list" ? "" : this.data.selectedDate
+    }, () => this.syncPage());
+  },
+
+  onPrevMonthTap() {
+    const next = shiftYearMonth(this.data.calendarYear, this.data.calendarMonth, -1);
+    this.setData({
+      calendarYear: next.year,
+      calendarMonth: next.month,
+      selectedDate: ""
+    }, () => this.syncPage());
+  },
+
+  onNextMonthTap() {
+    const next = shiftYearMonth(this.data.calendarYear, this.data.calendarMonth, 1);
+    this.setData({
+      calendarYear: next.year,
+      calendarMonth: next.month,
+      selectedDate: ""
+    }, () => this.syncPage());
+  },
+
+  onCalendarDayTap(event) {
+    const date = String((event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.date) || "").trim();
+    if (!date) return;
+    this.setData({
+      selectedDate: this.data.selectedDate === date ? "" : date
+    }, () => this.syncPage());
+  },
+
+  onClearCalendarDate() {
+    this.setData({ selectedDate: "" }, () => this.syncPage());
   },
 
   async onRecordTap(event) {

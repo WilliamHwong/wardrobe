@@ -11,6 +11,18 @@
       <view class="topbar-subtitle">今日穿搭里沉淀下来的每一次确认</view>
       <view class="topbar-title">穿搭记录</view>
     </view>
+    <view class="record-view-toggle">
+      <view
+        class="record-toggle-btn {{viewMode === 'list' ? 'record-toggle-btn-active' : ''}}"
+        data-mode="list"
+        bindtap="onViewModeTap"
+      >列表</view>
+      <view
+        class="record-toggle-btn {{viewMode === 'calendar' ? 'record-toggle-btn-active' : ''}}"
+        data-mode="calendar"
+        bindtap="onViewModeTap"
+      >月历</view>
+    </view>
   </view>
 
   <view class="section soft-card record-summary-strip">
@@ -28,9 +40,36 @@
     </view>
   </view>
 
-  <block wx:if="{{records.length}}">
+  <view wx:if="{{viewMode === 'calendar'}}" class="section soft-card calendar-card">
+    <view class="calendar-nav">
+      <view class="calendar-nav-btn" bindtap="onPrevMonthTap">‹</view>
+      <view class="calendar-month-label">{{calendarGrid.monthLabel}} · 已打卡 {{calendarGrid.loggedDays}} 天</view>
+      <view class="calendar-nav-btn" bindtap="onNextMonthTap">›</view>
+    </view>
+    <view class="calendar-weekdays">
+      <view wx:for="{{calendarGrid.weekdays}}" wx:key="*this" class="calendar-weekday">{{item}}</view>
+    </view>
+    <view class="calendar-days">
+      <view
+        wx:for="{{calendarGrid.cells}}"
+        wx:key="key"
+        class="calendar-cell {{item.isEmpty ? 'calendar-cell-empty' : ''}} {{item.hasOutfit ? 'calendar-cell-logged' : ''}} {{item.isToday ? 'calendar-cell-today' : ''}} {{selectedDate === item.date && !item.isEmpty ? 'calendar-cell-selected' : ''}}"
+        data-date="{{item.date}}"
+        bindtap="onCalendarDayTap"
+      >
+        <text wx:if="{{!item.isEmpty}}" class="calendar-day-num">{{item.day}}</text>
+        <view wx:if="{{item.hasOutfit}}" class="calendar-day-dot"></view>
+      </view>
+    </view>
+    <view wx:if="{{selectedDate}}" class="calendar-selected-bar">
+      <text class="calendar-selected-text">{{selectedDate}} · {{visibleRecords.length}} 条记录</text>
+      <text class="calendar-selected-clear" bindtap="onClearCalendarDate">查看全部</text>
+    </view>
+  </view>
+
+  <block wx:if="{{visibleRecords.length}}">
     <view
-      wx:for="{{records}}"
+      wx:for="{{visibleRecords}}"
       wx:key="id"
       class="section soft-card record-card"
       data-scene="{{item.sceneId}}"
