@@ -43,4 +43,35 @@ for (const exporter of [exportWardrobeJson, exportWardrobeCsv]) {
   assert.deepEqual(restored.addedItems[0].season, ["春", "秋"]);
 }
 
+const restoreTime = "2026-12-31T00:00:00.000Z";
+const datedItem = Object.assign({}, liveItem, {
+  createdAt: "2026-01-01T00:00:00.000Z",
+  lastWornAt: "2026-09-02T00:00:00.000Z"
+});
+const datedRestore = mergeImportedWardrobeAuto([], exportWardrobeJson([datedItem]), { nowIso: restoreTime });
+assert.equal(datedRestore.addedItems[0].createdAt, datedItem.createdAt);
+assert.equal(datedRestore.addedItems[0].lastWornAt, datedItem.lastWornAt);
+assert.equal(datedRestore.addedItems[0].updatedAt, restoreTime);
+
+const legacyDate = Date.UTC(2026, 0, 1);
+for (const date of [legacyDate, String(legacyDate), "2026-01-01T08:00:00+08:00"]) {
+  const legacyRestore = mergeImportedWardrobeAuto([], JSON.stringify({ items: [
+    { name: "旧备份单品", createdAt: date, lastWornAt: date }
+  ] }), { nowIso: restoreTime });
+  assert.equal(legacyRestore.addedItems[0].createdAt, new Date(legacyDate).toISOString());
+  assert.equal(legacyRestore.addedItems[0].lastWornAt, new Date(legacyDate).toISOString());
+}
+
+for (const date of [0, undefined, "invalid", 9e15]) {
+  const undated = mergeImportedWardrobeAuto([], JSON.stringify({ items: [
+    { name: "无日期旧备份", createdAt: date, lastWornAt: date }
+  ] }), { nowIso: restoreTime });
+  assert.equal(undated.ok, true);
+  assert.equal(undated.addedItems[0].createdAt, restoreTime);
+  assert.equal(undated.addedItems[0].lastWornAt, undefined);
+}
+const csvRestore = mergeImportedWardrobeAuto([], exportWardrobeCsv([datedItem]), { nowIso: restoreTime });
+assert.equal(csvRestore.addedItems[0].createdAt, restoreTime);
+assert.equal(csvRestore.addedItems[0].lastWornAt, undefined);
+
 console.log("test-wardrobe-backup-merge passed");

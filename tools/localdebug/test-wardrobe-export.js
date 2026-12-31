@@ -66,3 +66,22 @@ test("backup export uses current wardrobe fields before stale backup aliases", (
   assert.equal(cleared.price, 0);
   assert.deepEqual(cleared.seasons, []);
 });
+
+test("JSON backups preserve page ISO dates and legacy numeric dates as timestamps", () => {
+  const timestamp = Date.UTC(2026, 8, 2);
+  for (const value of [timestamp, String(timestamp), new Date(timestamp).toISOString(), "2026-09-02T08:00:00+08:00"]) {
+    const json = exportWardrobeJson([{ title: "历史衣物", createdAt: value, lastWornAt: value }]);
+    const garment = JSON.parse(json).items[0];
+    assert.equal(garment.createdAt, timestamp);
+    assert.equal(garment.lastWornAt, timestamp);
+    assert.equal(parseWardrobeJsonBackup(json).items[0].lastWornAt, timestamp);
+  }
+});
+
+test("missing, invalid and out-of-range backup dates use the existing zero sentinel", () => {
+  for (const value of [undefined, null, "", "invalid", Infinity, 9e15]) {
+    const garment = sanitizeGarmentForExport({ title: "无日期衣物", createdAt: value, lastWornAt: value });
+    assert.equal(garment.createdAt, 0);
+    assert.equal(garment.lastWornAt, 0);
+  }
+});

@@ -5,6 +5,13 @@ const { calculateCpw } = require("./cpw");
 
 const EXPORT_SCHEMA_VERSION = "1.0";
 
+function normalizeTimestamp(value) {
+  const numericTime = Number(value);
+  const timestamp = Number.isFinite(numericTime) ? numericTime : Date.parse(String(value || ""));
+  const validTime = new Date(timestamp).getTime();
+  return Number.isFinite(validTime) ? validTime : 0;
+}
+
 function sanitizeGarmentForExport(item) {
   if (!item || typeof item !== "object") return null;
   const wearCount = Math.max(0, Math.floor(Number(item.wearCount || 0)));
@@ -26,8 +33,8 @@ function sanitizeGarmentForExport(item) {
     wearCount,
     cpw: calculateCpw(price, wearCount),
     status: String(item.status || "active").trim(),
-    createdAt: Number(item.createdAt || 0) || 0,
-    lastWornAt: Number(item.lastWornAt || 0) || 0
+    createdAt: normalizeTimestamp(item.createdAt),
+    lastWornAt: normalizeTimestamp(item.lastWornAt)
   };
 }
 
