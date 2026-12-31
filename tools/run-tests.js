@@ -109,6 +109,7 @@ const tests = [
   "tools/localdebug/test-recommendation-helpers.js",
   "tools/localdebug/test-wardrobe-diagnosis-e2e.js",
   "tools/localdebug/test-travel-e2e.js",
+  "tools/localdebug/test-travel-empty-packing-list.js",
   "tools/localdebug/test-outfit-pipeline-e2e.js",
   "tools/localdebug/test-profile-analytics-e2e.js",
   "tools/localdebug/test-aliyun-retry-edge.js",

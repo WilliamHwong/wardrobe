@@ -385,7 +385,7 @@ function normalizeTripSource(tripSource) {
   nextTrip.days =
     Array.isArray(nextTrip.days) && nextTrip.days.length ? nextTrip.days : clone(travelPlan.days);
   nextTrip.packingItems =
-    Array.isArray(nextTrip.packingItems) && nextTrip.packingItems.length
+    Array.isArray(nextTrip.packingItems)
       ? nextTrip.packingItems
       : clone(travelPlan.packingItems);
   nextTrip.packing = Object.assign({}, defaultState.packing, nextTrip.packing || {});

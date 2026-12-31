@@ -25,7 +25,7 @@ function sanitizeTravelPlan(plan) {
   const source = plan || {};
   const days = Array.isArray(source.days) && source.days.length ? source.days : template.days;
   const packingItems =
-    Array.isArray(source.packingItems) && source.packingItems.length
+    Array.isArray(source.packingItems)
       ? source.packingItems
       : template.packingItems;
 
