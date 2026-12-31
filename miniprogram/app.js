@@ -534,10 +534,12 @@ App({
         ? buildScopedAuthState(nextAuth, currentState)
         : buildScopedAuthState(nextAuth);
       let remoteState = null;
+      let remoteStateFetched = false;
       let isNewUser = false;
 
       try {
         remoteState = await cloud.fetchUserState(nextAuth.openId);
+        remoteStateFetched = true;
         if (remoteState) {
           nextState = store.mergeState(nextState, remoteState);
         } else {
@@ -562,6 +564,10 @@ App({
 
       this.globalData.state = nextState;
       store.saveState(nextState);
+
+      if (!remoteStateFetched) {
+        return { state: nextState, isNewUser };
+      }
 
       try {
         if (Object.keys(preparedProfilePatch).length) {
@@ -702,6 +708,7 @@ App({
       }
     } catch (error) {
       console.error("[app] finishLoginSync:fetch remote state failed", serializeError(error));
+      throw error;
     }
 
     const preparedProfilePatch = await prepareProfilePatch(

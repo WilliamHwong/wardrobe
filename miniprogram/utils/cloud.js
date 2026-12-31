@@ -112,7 +112,12 @@ function isAuthLoginTimeoutError(error) {
 }
 
 async function getUserStateDoc(collection, openId) {
-  return getCollectionDoc(collection, getUserStateDocId(openId), "GET_USER_STATE");
+  return getCollectionDoc(collection, getUserStateDocId(openId), "GET_USER_STATE", {
+    collectionName: USER_STATE_COLLECTION,
+    openId,
+    caller: "fetchUserState",
+    throwOnError: true
+  });
 }
 
 async function fetchWardrobeItemDocs(openId) {
