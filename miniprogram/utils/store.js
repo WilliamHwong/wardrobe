@@ -17,6 +17,7 @@ const ASYNC_SAVE_DEBOUNCE_MS = 120;
 let saveDebounceTimer = null;
 let pendingSaveSnapshot = null;
 const lastSerializedCache = {};
+const activeStorageWrites = {};
 
 function getShardStorageKey(field) {
   return `${STORAGE_SHARD_PREFIX}${field}${STORAGE_SHARD_SUFFIX}`;
@@ -154,19 +155,35 @@ function writeStorageKeyAsync(key, value) {
     return;
   }
 
+  // Compare against completed writes only after any older write has finished.
+  if (activeStorageWrites[key]) {
+    activeStorageWrites[key].pending = { value };
+    return;
+  }
+
   if (lastSerializedCache[key] === serialized) {
     return;
   }
 
   if (typeof wx !== "undefined" && typeof wx.setStorage === "function") {
+    const write = { pending: null };
+    activeStorageWrites[key] = write;
+    const finish = () => {
+      delete activeStorageWrites[key];
+      if (write.pending) {
+        writeStorageKeyAsync(key, write.pending.value);
+      }
+    };
     wx.setStorage({
       key,
       data: value,
       success() {
         lastSerializedCache[key] = serialized;
+        finish();
       },
       fail(error) {
         console.warn("save local state shard failed", key, error);
+        finish();
       }
     });
     return;

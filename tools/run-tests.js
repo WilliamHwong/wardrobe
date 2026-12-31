@@ -128,6 +128,7 @@ const tests = [
   "tools/localdebug/test-region-helper.js",
   "tools/localdebug/test-feed-layout.js",
   "tools/localdebug/test-store-sharding.js",
+  "tools/localdebug/test-store-async-writes.js",
   "tools/localdebug/test-onboarding.js",
   "tools/localdebug/test-share-util.js",
   "tools/localdebug/test-cloud-error-format.js",

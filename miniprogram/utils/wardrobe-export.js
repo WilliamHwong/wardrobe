@@ -8,15 +8,19 @@ const EXPORT_SCHEMA_VERSION = "1.0";
 function sanitizeGarmentForExport(item) {
   if (!item || typeof item !== "object") return null;
   const wearCount = Math.max(0, Math.floor(Number(item.wearCount || 0)));
-  const price = Number(item.price || 0) > 0 ? Number(item.price) : 0;
+  const sourcePrice = item.purchasePrice !== undefined && item.purchasePrice !== null
+    ? item.purchasePrice
+    : item.price;
+  const price = Number(sourcePrice || 0) > 0 ? Number(sourcePrice) : 0;
+  const seasons = Array.isArray(item.season) ? item.season : item.seasons;
   return {
     id: String(item.id || item._id || "").trim(),
-    name: String(item.name || item.title || "").trim(),
+    name: String(item.title || item.name || "").trim(),
     category: String(item.category || "").trim(),
     subCategory: String(item.subCategory || "").trim(),
     brand: String(item.brand || "").trim(),
     colors: Array.isArray(item.colors) ? item.colors.slice() : [],
-    seasons: Array.isArray(item.seasons) ? item.seasons.slice() : [],
+    seasons: Array.isArray(seasons) ? seasons.slice() : [],
     material: String(item.material || "").trim(),
     price,
     wearCount,

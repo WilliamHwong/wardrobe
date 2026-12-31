@@ -44,3 +44,25 @@ test("exportWardrobeCsv emits UTF-8 BOM and RFC-4180 escaped cells", () => {
   assert.throws(() => parseWardrobeJsonBackup("not-json"), /WARDROBE_BACKUP_INVALID_JSON/);
   assert.throws(() => parseWardrobeJsonBackup("{}"), /WARDROBE_BACKUP_INVALID_SCHEMA/);
 });
+
+test("backup export uses current wardrobe fields before stale backup aliases", () => {
+  const item = {
+    title: "编辑后的单品",
+    name: "恢复时的旧名称",
+    purchasePrice: "299.50",
+    price: 199,
+    season: ["夏"],
+    seasons: ["冬"],
+    wearCount: 5
+  };
+  const exported = sanitizeGarmentForExport(item);
+  assert.equal(exported.name, "编辑后的单品");
+  assert.equal(exported.price, 299.5);
+  assert.equal(exported.cpw, 59.9);
+  assert.deepEqual(exported.seasons, ["夏"]);
+  assert.notEqual(exported.seasons, item.season);
+
+  const cleared = sanitizeGarmentForExport(Object.assign({}, item, { purchasePrice: "", season: [] }));
+  assert.equal(cleared.price, 0);
+  assert.deepEqual(cleared.seasons, []);
+});

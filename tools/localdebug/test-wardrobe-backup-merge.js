@@ -1,8 +1,8 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { exportWardrobeJson } = require("../../miniprogram/utils/wardrobe-export");
-const { mergeImportedWardrobeBackup } = require("../../miniprogram/utils/wardrobe-backup-merge");
+const { exportWardrobeJson, exportWardrobeCsv } = require("../../miniprogram/utils/wardrobe-export");
+const { mergeImportedWardrobeBackup, mergeImportedWardrobeAuto } = require("../../miniprogram/utils/wardrobe-backup-merge");
 
 const existing = [
   { id: "item-1", title: "白色衬衫", category: "tops", purchasePrice: 299, wearCount: 5 }
@@ -25,5 +25,22 @@ assert.equal(res.mergedItems[1].restoredFromBackup, true);
 const bad = mergeImportedWardrobeBackup(existing, "{not valid json");
 assert.equal(bad.ok, false);
 assert.equal(bad.mergedItems.length, 1);
+
+// Use the same field names as wardrobe/index.js buildItemFromForm, rather than backup aliases.
+const liveItem = {
+  id: "live-item",
+  title: "真实衣橱单品",
+  category: "tops",
+  purchasePrice: "299.50",
+  season: ["春", "秋"],
+  wearCount: 5
+};
+for (const exporter of [exportWardrobeJson, exportWardrobeCsv]) {
+  const restored = mergeImportedWardrobeAuto([], exporter([liveItem]));
+  assert.equal(restored.ok, true);
+  assert.equal(restored.addedCount, 1);
+  assert.equal(restored.addedItems[0].purchasePrice, 299.5);
+  assert.deepEqual(restored.addedItems[0].season, ["春", "秋"]);
+}
 
 console.log("test-wardrobe-backup-merge passed");
