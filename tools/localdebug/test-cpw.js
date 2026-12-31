@@ -50,3 +50,27 @@ test("diagnoseWardrobe summarizes active wardrobe and ranks best value", () => {
   assert.equal(diag.bestValue[0].cpw, 10);
   assert.equal(rankBestValueItems(items, 2).length, 2);
 });
+
+test("idle detection accepts page ISO dates and numeric timestamps at the 90-day boundary", () => {
+  const now = Date.UTC(2026, 11, 31);
+  const cutoff = now - 90 * 86400000;
+  for (const encode of [String, (value) => value, (value) => new Date(value).toISOString()]) {
+    assert.equal(isIdleGarment({ lastWornAt: encode(cutoff - 1), wearCount: 5 }, now), true);
+    assert.equal(isIdleGarment({ lastWornAt: encode(cutoff), wearCount: 5 }, now), true);
+    assert.equal(isIdleGarment({ lastWornAt: encode(cutoff + 1), wearCount: 5 }, now), false);
+  }
+  assert.equal(isIdleGarment({ createdAt: new Date(cutoff).toISOString(), wearCount: 5 }, now), true);
+  assert.equal(isIdleGarment({ lastWornAt: "2026-10-02T08:00:00+08:00", wearCount: 5 }, now), true);
+  for (const status of ["sold", "archived"]) {
+    assert.equal(isIdleGarment({ lastWornAt: new Date(cutoff).toISOString(), wearCount: 5, status }, now), false);
+  }
+});
+
+test("invalid or missing dates retain wear-count fallback without counting valid recent dates as idle", () => {
+  const now = Date.UTC(2026, 11, 31);
+  for (const lastWornAt of [undefined, null, "", 0, "invalid", Infinity]) {
+    assert.equal(isIdleGarment({ lastWornAt, wearCount: 0 }, now), true);
+    assert.equal(isIdleGarment({ lastWornAt, wearCount: 5 }, now), false);
+  }
+  assert.equal(isIdleGarment({ createdAt: new Date(now - 86400000).toISOString(), wearCount: 0 }, now), false);
+});

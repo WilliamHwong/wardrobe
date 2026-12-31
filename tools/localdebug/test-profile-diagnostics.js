@@ -25,4 +25,13 @@ assert.ok(report.rows.every((r) => r.ok === true));
 assert.ok(report.rows[2].value.includes("极简暗夜"));
 assert.ok(report.rows[3].value.includes("12.0 KB"));
 
+const now = Date.now();
+const historyReport = buildProfileDiagnostics({
+  wardrobeItems: [
+    { id: "old", wearCount: 5, lastWornAt: new Date(now - 120 * 86400000).toISOString() },
+    { id: "recent", wearCount: 2, lastWornAt: new Date(now - 5 * 86400000).toISOString() }
+  ]
+});
+assert.equal(historyReport.rows.find((row) => row.label === "衣橱单品健康度").value, "共 2 件 · 闲置 1 件 · 未穿 0 件");
+
 console.log("test-profile-diagnostics passed");

@@ -36,8 +36,10 @@ function isIdleGarment(item, nowMs, idleDays) {
   const status = String((item && item.status) || "").trim();
   if (status === "sold" || status === "archived") return false;
 
-  const refTime = Number((item && (item.lastWornAt || item.createdAt)) || 0);
-  if (!refTime) return toWearCount(item) === 0;
+  const rawTime = (item && (item.lastWornAt || item.createdAt)) || 0;
+  const numericTime = Number(rawTime);
+  const refTime = Number.isFinite(numericTime) ? numericTime : Date.parse(String(rawTime));
+  if (!Number.isFinite(refTime) || !refTime) return toWearCount(item) === 0;
   const diffDays = (now - refTime) / (24 * 60 * 60 * 1000);
   return diffDays >= threshold;
 }
