@@ -67,10 +67,13 @@ function mergeParsedItems(existingItems, incomingItems, options) {
       price: Number(raw.price || 0) > 0 ? Number(raw.price) : 0,
       wearCount: Math.max(0, Math.floor(Number(raw.wearCount || 0))),
       status: String(raw.status || "active").trim() || "active",
-      createdAt: nowIso,
+      createdAt: raw.createdAt ? new Date(raw.createdAt).toISOString() : nowIso,
       updatedAt: nowIso,
       restoredFromBackup: true
     };
+    if (raw.lastWornAt) {
+      created.lastWornAt = new Date(raw.lastWornAt).toISOString();
+    }
     base.push(created);
     addedItems.push(created);
     addedCount += 1;
