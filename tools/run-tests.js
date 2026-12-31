@@ -32,6 +32,7 @@ const tests = [
   "tools/localdebug/test-wardrobe-gap-edge.js",
   "tools/localdebug/test-error-catalog.js",
   "tools/localdebug/test-auth-login.js",
+  "tools/localdebug/test-login-hydration.js",
   "tools/localdebug/test-reverse-geocode.js",
   "tools/localdebug/test-weather-now.js",
   "tools/localdebug/test-ai-travel-packing.js",
